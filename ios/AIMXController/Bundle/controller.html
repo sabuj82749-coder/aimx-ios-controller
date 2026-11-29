@@ -7,25 +7,29 @@
     <title>AIM-X</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
         rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
     <style>
         :root {
-            --bg-primary: #e8ecf4;
-            --bg-secondary: rgba(255, 255, 255, 0.55);
-            --bg-card: rgba(255, 255, 255, 0.62);
-            --text-primary: #12151f;
-            --text-secondary: #5a5f7a;
-            --text-muted: #9499b0;
-            --accent-blue: #5B6EF5;
-            --accent-green: #2ecc71;
-            --accent-red: #e74c4c;
-            --border-color: rgba(255, 255, 255, 0.8);
-            --glass-blur: blur(24px) saturate(180%);
-            --glass-blur-strong: blur(40px) saturate(200%);
-            --shadow-soft: 0 8px 32px rgba(91, 110, 245, 0.06);
-            --shadow-medium: 0 8px 32px rgba(91, 110, 245, 0.10);
-            --shadow-hover: 0 12px 40px rgba(91, 110, 245, 0.14);
-            --glow: 0 0 20px rgba(91, 110, 245, 0.15);
+            --bg-primary: #050608;
+            --bg-secondary: rgba(255, 255, 255, 0.045);
+            --bg-card: rgba(17, 19, 27, 0.94);
+            --bg-input: rgba(255, 255, 255, 0.06);
+            --text-primary: #EDEFF7;
+            --text-secondary: #A6ACC6;
+            --text-muted: #7B819B;
+            --accent-blue: #6C7CFF;
+            --accent-violet: #8B5CF6;
+            --accent-green: #2ECC71;
+            --accent-red: #E74C4C;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --border-strong: rgba(255, 255, 255, 0.16);
+            --glass-blur: blur(24px) saturate(120%);
+            --glass-blur-strong: blur(40px) saturate(140%);
+            --shadow-soft: 0 8px 28px rgba(0, 0, 0, 0.45);
+            --shadow-medium: 0 14px 40px rgba(0, 0, 0, 0.55);
+            --glow: 0 0 20px rgba(108, 124, 255, 0.30);
+            --safe-top: var(--safe-inset-top, 0px);
+            --safe-bottom: var(--safe-inset-bottom, 0px);
+            --nav-height: 74px;
         }
 
         * {
@@ -38,19 +42,20 @@
         html,
         body {
             width: 100%;
-            height: 100vh;
+            height: 100%;
             background: var(--bg-primary);
             color: var(--text-primary);
-            font-family: 'Inter', sans-serif;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
             overflow-x: hidden;
+            -webkit-text-size-adjust: 100%;
         }
 
         body {
             background:
-                radial-gradient(ellipse at 20% 0%, rgba(91, 110, 245, 0.12) 0%, transparent 50%),
-                radial-gradient(ellipse at 80% 20%, rgba(46, 204, 113, 0.08) 0%, transparent 50%),
-                radial-gradient(ellipse at 50% 100%, rgba(155, 89, 182, 0.07) 0%, transparent 50%),
-                linear-gradient(165deg, #e8ecf4 0%, #f0f3f9 40%, #f2f0f9 70%, #ece8f4 100%);
+                radial-gradient(ellipse at 25% -5%, rgba(108, 124, 255, 0.18) 0%, transparent 55%),
+                radial-gradient(ellipse at 85% 15%, rgba(139, 92, 246, 0.12) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 105%, rgba(46, 204, 113, 0.07) 0%, transparent 55%),
+                linear-gradient(165deg, #050608 0%, #07080D 45%, #0A0812 100%);
             background-attachment: fixed;
         }
 
@@ -70,28 +75,29 @@
             content: '';
             position: absolute;
             border-radius: 50%;
-            filter: blur(60px);
+            filter: blur(70px);
         }
 
         .bg-blobs::before {
             width: 300px;
             height: 300px;
-            background: rgba(91, 110, 245, 0.12);
-            top: -80px;
-            right: -40px;
+            background: rgba(108, 124, 255, 0.16);
+            top: -90px;
+            right: -50px;
         }
 
         .bg-blobs::after {
-            width: 250px;
-            height: 250px;
-            background: rgba(46, 204, 113, 0.08);
-            bottom: 10%;
-            left: -60px;
+            width: 260px;
+            height: 260px;
+            background: rgba(139, 92, 246, 0.13);
+            bottom: 8%;
+            left: -70px;
         }
 
         .app-container {
             width: 100%;
             height: 100vh;
+            height: 100dvh;
             display: flex;
             flex-direction: column;
             position: relative;
@@ -99,101 +105,90 @@
         }
 
         .header {
-            padding: 60px 24px 20px 24px;
+            padding: calc(var(--safe-top) + 16px) 16px 12px 16px;
             text-align: center;
+            flex-shrink: 0;
         }
 
         .app-title {
-            font-size: 26px;
+            font-size: 23px;
             font-weight: 800;
             letter-spacing: 3px;
-            background: linear-gradient(135deg, #5B6EF5 0%, #7c5ce7 40%, #2ecc71 100%);
+            line-height: 1.2;
+            background: linear-gradient(135deg, #6C7CFF 0%, #8B5CF6 45%, #2ECC71 105%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
 
+        .app-subtitle {
+            margin-top: 5px;
+            font-size: 10.5px;
+            font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+        }
+
         .status-card {
-            margin: 0 24px 20px 24px;
+            margin: 0 16px 14px 16px;
             background: var(--bg-card);
             -webkit-backdrop-filter: var(--glass-blur);
             backdrop-filter: var(--glass-blur);
-            border-radius: 20px;
-            padding: 18px 20px;
+            border-radius: 16px;
+            padding: 14px 16px;
             border: 1px solid var(--border-color);
             box-shadow: var(--shadow-soft);
+            flex-shrink: 0;
         }
 
         .status-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 12px;
         }
 
         .status-title {
-            font-size: 17px;
-            font-weight: 600;
+            font-size: 16px;
+            font-weight: 700;
             color: var(--text-primary);
         }
 
         .status-subtitle {
-            font-size: 13px;
+            font-size: 12.5px;
             color: var(--text-secondary);
             margin-top: 3px;
         }
 
         .status-badge {
-            background: rgba(148, 153, 176, 0.18);
+            background: rgba(255, 255, 255, 0.07);
             color: var(--text-secondary);
-            padding: 6px 14px;
+            padding: 7px 14px;
             border-radius: 50px;
             font-size: 11px;
             font-weight: 700;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.6px;
+            border: 1px solid var(--border-color);
+            white-space: nowrap;
+            flex-shrink: 0;
         }
 
         .status-badge.online {
-            background: rgba(46, 204, 113, 0.15);
+            background: rgba(46, 204, 113, 0.14);
             color: var(--accent-green);
-            box-shadow: 0 0 12px rgba(46, 204, 113, 0.15);
-        }
-
-        .tab-nav {
-            margin: 0 24px 16px 24px;
-            background: var(--bg-card);
-            -webkit-backdrop-filter: var(--glass-blur);
-            backdrop-filter: var(--glass-blur);
-            border-radius: 14px;
-            padding: 4px;
-            display: flex;
-            border: 1px solid var(--border-color);
-            box-shadow: var(--shadow-soft);
-        }
-
-        .tab-btn {
-            flex: 1;
-            padding: 11px 16px;
-            background: transparent;
-            border: none;
-            color: var(--text-secondary);
-            font-size: 14px;
-            font-weight: 600;
-            border-radius: 11px;
-            cursor: pointer;
-            transition: all 0.25s ease;
-        }
-
-        .tab-btn.active {
-            background: linear-gradient(135deg, #5B6EF5, #7c5ce7);
-            color: white;
-            box-shadow: 0 4px 16px rgba(91, 110, 245, 0.3);
+            border-color: rgba(46, 204, 113, 0.38);
+            box-shadow: 0 0 14px rgba(46, 204, 113, 0.22);
         }
 
         .content {
             flex: 1;
+            min-height: 0;
             overflow-y: auto;
-            padding: 0 24px;
-            padding-bottom: 100px;
+            overflow-x: hidden;
+            padding: 0 14px;
+            padding-bottom: calc(var(--nav-height) + var(--safe-bottom) + 22px);
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior: contain;
         }
 
         .tab-content {
@@ -212,13 +207,46 @@
             display: block;
         }
 
+        .tab-nav {
+            margin: 0 0 14px 0;
+            background: var(--bg-card);
+            -webkit-backdrop-filter: var(--glass-blur);
+            backdrop-filter: var(--glass-blur);
+            border-radius: 14px;
+            padding: 4px;
+            display: flex;
+            gap: 4px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .tab-btn {
+            flex: 1;
+            min-height: 44px;
+            padding: 10px 12px;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 11px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #6C7CFF, #8B5CF6);
+            color: #ffffff;
+            box-shadow: 0 6px 18px rgba(108, 124, 255, 0.35);
+        }
+
         .section-header {
-            font-size: 11px;
+            font-size: 11.5px;
             font-weight: 700;
             color: var(--text-muted);
             text-transform: uppercase;
-            letter-spacing: 1.5px;
-            margin: 24px 0 12px 0;
+            letter-spacing: 1.6px;
+            margin: 20px 0 10px 0;
         }
 
         .setting-item {
@@ -226,12 +254,13 @@
             -webkit-backdrop-filter: var(--glass-blur);
             backdrop-filter: var(--glass-blur);
             border-radius: 16px;
-            padding: 16px 18px;
+            padding: 14px 16px;
             margin-bottom: 10px;
             border: 1px solid var(--border-color);
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 12px;
             box-shadow: var(--shadow-soft);
             transition: box-shadow 0.25s ease, transform 0.2s ease;
         }
@@ -243,111 +272,153 @@
         .setting-left {
             display: flex;
             flex-direction: column;
+            min-width: 0;
+            flex: 1;
         }
 
         .setting-title {
             font-size: 15px;
             font-weight: 600;
             color: var(--text-primary);
-            margin-bottom: 2px;
+            margin-bottom: 3px;
         }
 
         .setting-desc {
-            font-size: 12px;
+            font-size: 12.5px;
             color: var(--text-secondary);
+            line-height: 1.35;
         }
 
         .setting-value {
             color: var(--accent-blue);
             font-size: 14px;
-            font-weight: 600;
+            font-weight: 700;
             cursor: pointer;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
         }
 
-        .toggle {
-            width: 46px;
-            height: 26px;
-            background: rgba(148, 153, 176, 0.3);
-            border-radius: 13px;
-            position: relative;
-            cursor: pointer;
-            transition: background 0.3s ease;
-        }
-
-        .toggle.active {
-            background: linear-gradient(135deg, #5B6EF5, #7c5ce7);
-        }
-
-        .toggle-knob {
-            width: 22px;
-            height: 22px;
-            background: white;
-            border-radius: 50%;
-            position: absolute;
-            top: 2px;
-            left: 2px;
-            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-        }
-
-        .toggle.active .toggle-knob {
-            transform: translateX(20px);
-        }
-
-        .btn {
-            width: 100%;
-            padding: 16px;
-            background: linear-gradient(135deg, #5B6EF5, #7c5ce7);
-            color: white;
-            border: none;
-            border-radius: 14px;
-            font-size: 15px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            margin: 8px 0;
-            box-shadow: 0 6px 20px rgba(91, 110, 245, 0.25);
-        }
-
-        .btn:hover {
-            box-shadow: 0 8px 28px rgba(91, 110, 245, 0.35);
-            transform: translateY(-1px);
-        }
-
-        .btn.secondary {
+        .panel {
             background: var(--bg-card);
             -webkit-backdrop-filter: var(--glass-blur);
             backdrop-filter: var(--glass-blur);
-            color: var(--text-primary);
+            border-radius: 16px;
+            padding: 14px 16px;
+            margin-bottom: 10px;
             border: 1px solid var(--border-color);
             box-shadow: var(--shadow-soft);
         }
 
+        .toggle {
+            width: 50px;
+            height: 28px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            position: relative;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .toggle.active {
+            background: linear-gradient(135deg, #6C7CFF, #8B5CF6);
+            border-color: transparent;
+            box-shadow: 0 0 14px rgba(108, 124, 255, 0.45);
+        }
+
+        .toggle-knob {
+            width: 24px;
+            height: 24px;
+            background: #ffffff;
+            border-radius: 50%;
+            position: absolute;
+            top: 1px;
+            left: 1px;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+        }
+
+        .toggle.active .toggle-knob {
+            transform: translateX(22px);
+        }
+
+        .btn {
+            width: 100%;
+            min-height: 50px;
+            padding: 14px 16px;
+            background: linear-gradient(135deg, #6C7CFF, #8B5CF6);
+            color: #ffffff;
+            border: none;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            margin: 8px 0;
+            box-shadow: 0 6px 20px rgba(108, 124, 255, 0.30);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            box-shadow: 0 8px 28px rgba(108, 124, 255, 0.42);
+            transform: translateY(-1px);
+        }
+
+        .btn.secondary {
+            background: rgba(255, 255, 255, 0.05);
+            -webkit-backdrop-filter: var(--glass-blur);
+            backdrop-filter: var(--glass-blur);
+            color: var(--text-primary);
+            border: 1px solid var(--border-strong);
+            box-shadow: var(--shadow-soft);
+        }
+
         .btn.danger {
-            background: linear-gradient(135deg, #e74c4c, #c0392b);
-            box-shadow: 0 6px 20px rgba(231, 76, 60, 0.25);
+            background: linear-gradient(135deg, #E74C4C, #C0392B);
+            box-shadow: 0 6px 20px rgba(231, 76, 60, 0.30);
         }
 
         .dropdown {
             position: relative;
-            width: 120px;
+            flex-shrink: 0;
+            min-width: 118px;
+            max-width: 46%;
         }
 
         .dropdown-btn {
             width: 100%;
-            padding: 8px 12px;
-            background: rgba(255, 255, 255, 0.6);
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
+            min-height: 44px;
+            padding: 9px 12px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-strong);
+            border-radius: 12px;
             color: var(--text-primary);
-            font-size: 13px;
-            font-weight: 500;
+            font-size: 13.5px;
+            font-weight: 600;
             cursor: pointer;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            -webkit-backdrop-filter: blur(12px);
-            backdrop-filter: blur(12px);
+            gap: 8px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .dropdown-btn:active {
+            border-color: var(--accent-blue);
+            box-shadow: var(--glow);
+        }
+
+        .chev {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+            opacity: 0.7;
         }
 
         .dropdown-menu {
@@ -355,16 +426,20 @@
             top: 100%;
             left: 0;
             right: 0;
-            background: rgba(255, 255, 255, 0.85);
+            min-width: 100%;
+            background: #12141C;
             -webkit-backdrop-filter: var(--glass-blur);
             backdrop-filter: var(--glass-blur);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            z-index: 1000;
+            border: 1px solid var(--border-strong);
+            border-radius: 14px;
+            z-index: 9999;
             display: none;
             margin-top: 6px;
             box-shadow: var(--shadow-medium);
             overflow: hidden;
+            max-height: 260px;
+            overflow-y: auto;
+            overscroll-behavior: contain;
         }
 
         .dropdown-menu.active {
@@ -372,32 +447,44 @@
         }
 
         .dropdown-item {
-            padding: 12px 16px;
+            padding: 0 16px;
+            min-height: 46px;
+            display: flex;
+            align-items: center;
             cursor: pointer;
             color: var(--text-primary);
-            font-size: 13px;
-            transition: background 0.2s ease;
+            font-size: 14px;
+            font-weight: 500;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: background 0.15s ease;
         }
 
-        .dropdown-item:hover {
-            background: rgba(91, 110, 245, 0.08);
-            color: var(--accent-blue);
+        .dropdown-item:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-item:hover,
+        .dropdown-item:active {
+            background: rgba(108, 124, 255, 0.18);
+            color: #B3BCFF;
         }
 
         .slider-container {
-            margin: 16px 0;
+            margin: 0;
         }
 
         .slider-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
+            gap: 12px;
         }
 
         .slider-label {
             font-size: 14px;
             color: var(--text-secondary);
+            font-weight: 500;
         }
 
         .slider-value {
@@ -408,35 +495,37 @@
 
         .slider {
             width: 100%;
-            height: 5px;
-            background: rgba(148, 153, 176, 0.2);
-            border-radius: 3px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 4px;
             outline: none;
             -webkit-appearance: none;
         }
 
         .slider::-webkit-slider-thumb {
             -webkit-appearance: none;
-            width: 22px;
-            height: 22px;
-            background: linear-gradient(135deg, #5B6EF5, #7c5ce7);
+            width: 26px;
+            height: 26px;
+            background: linear-gradient(135deg, #6C7CFF, #8B5CF6);
             border-radius: 50%;
             cursor: pointer;
-            box-shadow: 0 2px 10px rgba(91, 110, 245, 0.35);
+            border: 2px solid #0B0C12;
+            box-shadow: 0 3px 10px rgba(108, 124, 255, 0.55);
         }
 
         .bottom-nav {
             display: flex;
-            background: rgba(255, 255, 255, 0.72);
+            background: rgba(9, 10, 15, 0.94);
             -webkit-backdrop-filter: var(--glass-blur-strong);
             backdrop-filter: var(--glass-blur-strong);
             border-top: 1px solid var(--border-color);
-            padding: 8px 0 20px 0;
+            padding: 6px 4px calc(10px + var(--safe-bottom)) 4px;
             position: fixed;
             bottom: 0;
             left: 0;
             right: 0;
-            box-shadow: 0 -4px 24px rgba(91, 110, 245, 0.06);
+            z-index: 50;
+            box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.6);
         }
 
         .nav-item {
@@ -444,24 +533,30 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 10px 8px;
+            justify-content: center;
+            gap: 4px;
+            min-height: 52px;
+            padding: 7px 4px;
             color: var(--text-muted);
             cursor: pointer;
-            transition: color 0.2s ease;
+            border-radius: 12px;
+            transition: color 0.2s ease, background 0.2s ease;
         }
 
         .nav-item.active {
-            color: var(--accent-blue);
+            color: #96A1FF;
+            background: rgba(108, 124, 255, 0.12);
         }
 
-        .nav-item i {
-            font-size: 20px;
-            margin-bottom: 4px;
+        .nav-item svg {
+            width: 22px;
+            height: 22px;
         }
 
         .nav-item span {
             font-size: 11px;
-            font-weight: 600;
+            font-weight: 700;
+            letter-spacing: 0.3px;
         }
 
         .info-card {
@@ -469,17 +564,27 @@
             -webkit-backdrop-filter: var(--glass-blur);
             backdrop-filter: var(--glass-blur);
             border-radius: 16px;
-            padding: 16px 20px;
+            padding: 16px 18px;
             margin-bottom: 12px;
             border: 1px solid var(--border-color);
             box-shadow: var(--shadow-soft);
+        }
+
+        .info-card.console-card {
+            background: #0A0B10;
+            height: 340px;
+            overflow-y: auto;
+            font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior: contain;
         }
 
         .info-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 10px;
+            gap: 12px;
+            margin-bottom: 12px;
         }
 
         .info-row:last-child {
@@ -493,8 +598,10 @@
 
         .info-value {
             font-size: 14px;
-            font-weight: 600;
+            font-weight: 700;
             color: var(--text-primary);
+            text-align: right;
+            word-break: break-all;
         }
 
         .info-value.blue {
@@ -502,11 +609,13 @@
         }
 
         .toggle.disabled {
-            background: var(--accent-red);
+            background: rgba(231, 76, 60, 0.20);
+            border-color: rgba(231, 76, 60, 0.45);
         }
 
         .toggle.enabled {
-            background: var(--accent-green);
+            background: rgba(46, 204, 113, 0.20);
+            border-color: rgba(46, 204, 113, 0.45);
         }
 
         .status-text {
@@ -531,135 +640,145 @@
             display: flex;
             align-items: center;
             gap: 8px;
+            flex-shrink: 0;
         }
 
         .keybind-key {
-            background: rgba(255, 255, 255, 0.5);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 5px 10px;
-            font-size: 12px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-strong);
+            border-radius: 10px;
+            padding: 0 12px;
+            min-height: 40px;
+            min-width: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12.5px;
             font-weight: 700;
             color: var(--accent-blue);
-            min-width: 40px;
             text-align: center;
-            -webkit-backdrop-filter: blur(8px);
-            backdrop-filter: blur(8px);
         }
 
         .keybind-set-btn {
-            background: rgba(255, 255, 255, 0.5);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 5px 10px;
-            font-size: 10px;
-            font-weight: 600;
+            background: var(--bg-input);
+            border: 1px solid var(--border-strong);
+            border-radius: 10px;
+            padding: 0 14px;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            font-size: 11px;
+            font-weight: 700;
             color: var(--text-secondary);
             cursor: pointer;
             transition: all 0.2s ease;
         }
 
-        .keybind-set-btn:hover {
+        .keybind-set-btn:hover,
+        .keybind-set-btn:active {
             color: var(--accent-blue);
             border-color: var(--accent-blue);
-            background: rgba(91, 110, 245, 0.08);
+            background: rgba(108, 124, 255, 0.12);
         }
 
         .btn-toggle {
-            background: rgba(91, 110, 245, 0.08);
-            border: 1px solid rgba(91, 110, 245, 0.3);
-            border-radius: 10px;
-            padding: 8px 16px;
-            font-size: 12px;
+            background: rgba(108, 124, 255, 0.12);
+            border: 1px solid rgba(108, 124, 255, 0.38);
+            border-radius: 12px;
+            padding: 0 16px;
+            min-height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11.5px;
             font-weight: 700;
-            color: var(--accent-blue);
+            color: #96A1FF;
             cursor: pointer;
             transition: all 0.2s ease;
             text-transform: uppercase;
             letter-spacing: 0.5px;
+            flex-shrink: 0;
         }
 
-        .btn-toggle:hover {
-            background: rgba(91, 110, 245, 0.15);
+        .btn-toggle:hover,
+        .btn-toggle:active {
+            background: rgba(108, 124, 255, 0.20);
             box-shadow: var(--glow);
         }
 
         .btn-toggle.enabled {
-            background: rgba(46, 204, 113, 0.15);
-            border-color: rgba(46, 204, 113, 0.4);
+            background: rgba(46, 204, 113, 0.16);
+            border-color: rgba(46, 204, 113, 0.45);
             color: var(--accent-green);
         }
 
         .btn-toggle.disabled {
-            background: rgba(231, 76, 60, 0.12);
-            border-color: rgba(231, 76, 60, 0.3);
+            background: rgba(231, 76, 60, 0.14);
+            border-color: rgba(231, 76, 60, 0.36);
             color: var(--accent-red);
         }
 
         .btn-toggle.refresh-btn {
-            background: linear-gradient(135deg, #e74c4c, #c0392b);
+            background: linear-gradient(135deg, #E74C4C, #C0392B);
             border-color: transparent;
-            color: white;
+            color: #ffffff;
             border-radius: 12px;
-            box-shadow: 0 4px 16px rgba(231, 76, 60, 0.25);
-        }
-
-        .btn-toggle.refresh-btn:hover {
-            box-shadow: 0 6px 24px rgba(231, 76, 60, 0.35);
+            box-shadow: 0 4px 16px rgba(231, 76, 60, 0.30);
         }
 
         .btn-toggle.memory-init-btn {
-            background: linear-gradient(135deg, #e74c4c, #c0392b);
+            background: linear-gradient(135deg, #E74C4C, #C0392B);
             border-color: transparent;
-            color: white;
+            color: #ffffff;
             border-radius: 12px;
             transition: all 0.3s ease;
-            box-shadow: 0 4px 16px rgba(231, 76, 60, 0.25);
-        }
-
-        .btn-toggle.memory-init-btn:hover {
-            box-shadow: 0 6px 24px rgba(231, 76, 60, 0.35);
+            box-shadow: 0 4px 16px rgba(231, 76, 60, 0.30);
         }
 
         .btn-toggle.memory-init-btn.initializing {
-            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            background: linear-gradient(135deg, #2ECC71, #27AE60);
             border-color: transparent;
-            color: white;
-            box-shadow: 0 4px 16px rgba(46, 204, 113, 0.3);
-        }
-
-        .btn-toggle.memory-init-btn.initializing:hover {
-            box-shadow: 0 6px 24px rgba(46, 204, 113, 0.4);
+            color: #05130B;
+            box-shadow: 0 4px 16px rgba(46, 204, 113, 0.35);
         }
 
         .brutality-btn {
             flex: 1;
+            min-height: 46px;
             padding: 10px 0;
-            border-radius: 10px;
-            border: 1px solid var(--border-color);
-            background: rgba(255, 255, 255, 0.5);
-            -webkit-backdrop-filter: blur(12px);
-            backdrop-filter: blur(12px);
+            border-radius: 12px;
+            border: 1px solid var(--border-strong);
+            background: var(--bg-input);
             color: var(--text-secondary);
-            font-size: 12px;
+            font-size: 12.5px;
             font-weight: 700;
             text-align: center;
             cursor: pointer;
             transition: all 0.2s ease;
             letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        .brutality-btn:hover {
-            border-color: rgba(91, 110, 245, 0.4);
-            color: var(--accent-blue);
-            background: rgba(91, 110, 245, 0.06);
+        .brutality-btn:hover,
+        .brutality-btn:active {
+            border-color: rgba(108, 124, 255, 0.5);
+            color: #96A1FF;
+            background: rgba(108, 124, 255, 0.08);
         }
 
         .brutality-btn.active {
-            background: linear-gradient(135deg, #5B6EF5, #7c5ce7);
+            background: linear-gradient(135deg, #6C7CFF, #8B5CF6);
             border-color: transparent;
-            color: white;
-            box-shadow: 0 4px 16px rgba(91, 110, 245, 0.3);
+            color: #ffffff;
+            box-shadow: 0 6px 18px rgba(108, 124, 255, 0.35);
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 14px;
         }
 
         .hidden {
@@ -675,22 +794,27 @@
         }
 
         ::-webkit-scrollbar-thumb {
-            background: rgba(148, 153, 176, 0.25);
+            background: rgba(166, 172, 198, 0.30);
             border-radius: 4px;
         }
 
         input[type="number"] {
-            background: rgba(255, 255, 255, 0.55) !important;
-            border: 1px solid var(--border-color) !important;
+            background: var(--bg-input) !important;
+            border: 1px solid var(--border-strong) !important;
             color: var(--text-primary) !important;
-            -webkit-backdrop-filter: blur(12px);
-            backdrop-filter: blur(12px);
+            min-height: 44px;
         }
 
         input[type="number"]:focus {
             outline: none;
             border-color: var(--accent-blue) !important;
-            box-shadow: 0 0 0 3px rgba(91, 110, 245, 0.15);
+            box-shadow: 0 0 0 3px rgba(108, 124, 255, 0.22);
+        }
+
+        .icon-inline {
+            width: 17px;
+            height: 17px;
+            flex-shrink: 0;
         }
     </style>
 </head>
@@ -701,6 +825,7 @@
         <!-- Header -->
         <div class="header">
             <div class="app-title">AIM-X CONTROLLER</div>
+            <div class="app-subtitle">SECURE BRIDGE // v1.1 // ANDROID 16</div>
         </div>
 
         <!-- Status Card -->
@@ -715,11 +840,11 @@
         </div>
 
         <!-- Content Area -->
-        <div class="content">
+        <div class="content" id="contentScroll">
             <!-- Main Tab Navigation -->
-            <div class="tab-nav" style="margin: 0 0 16px 0;">
-                <button class="tab-btn active" onclick="switchControlTab('aimbot')">Aimbot</button>
-                <button class="tab-btn" onclick="switchControlTab('esp')">ESP</button>
+            <div class="tab-nav">
+                <button class="tab-btn active" onclick="switchControlTab('aimbot', this)">Aimbot</button>
+                <button class="tab-btn" onclick="switchControlTab('esp', this)">ESP</button>
             </div>
 
             <!-- Aimbot Controls -->
@@ -745,7 +870,10 @@
                     <div class="dropdown">
                         <div class="dropdown-btn" onclick="toggleDropdown('aimbotType')">
                             <span id="aimbotTypeText">None</span>
-                            <i class="fas fa-chevron-down"></i>
+                            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M6 9l6 6 6-6" />
+                            </svg>
                         </div>
                         <div class="dropdown-menu" id="aimbotTypeMenu">
                             <div class="dropdown-item" onclick="selectAimbotType('none')">None</div>
@@ -757,53 +885,75 @@
                     </div>
                 </div>
 
+                <!-- Field of View -->
+                <div class="panel">
+                    <div class="slider-container">
+                        <div class="slider-header">
+                            <div class="slider-label">FOV</div>
+                            <div class="slider-value" id="fovValue">12</div>
+                        </div>
+                        <input type="range" class="slider" id="fovSlider" min="1" max="100" value="12"
+                            oninput="updateFov(this.value)">
+                    </div>
+                </div>
+
                 <!-- Real / Rage Aimbot Controls -->
                 <div id="realControls" class="hidden">
                     <div class="section-header">RAGE (REAL) CONFIGURATION</div>
 
-                    <div class="slider-container">
-                        <div class="slider-header">
-                            <div class="slider-label">Rage FOV</div>
-                            <div class="slider-value" id="rageFovValue">120</div>
+                    <div class="panel">
+                        <div class="slider-container">
+                            <div class="slider-header">
+                                <div class="slider-label">Rage FOV</div>
+                                <div class="slider-value" id="rageFovValue">120</div>
+                            </div>
+                            <input type="range" class="slider" id="rageFovSlider" min="10" max="255" value="120"
+                                oninput="updateRageFov(this.value)">
                         </div>
-                        <input type="range" class="slider" id="rageFovSlider" min="10" max="255" value="120"
-                            oninput="updateRageFov(this.value)">
                     </div>
 
-                    <div class="slider-container">
-                        <div class="slider-header">
-                            <div class="slider-label">Rage Delay</div>
-                            <div class="slider-value" id="rageDelayValue">1ms</div>
+                    <div class="panel">
+                        <div class="slider-container">
+                            <div class="slider-header">
+                                <div class="slider-label">Rage Delay</div>
+                                <div class="slider-value" id="rageDelayValue">1ms</div>
+                            </div>
+                            <input type="range" class="slider" id="rageDelaySlider" min="0" max="100" value="1"
+                                oninput="updateRageDelay(this.value)">
                         </div>
-                        <input type="range" class="slider" id="rageDelaySlider" min="0" max="100" value="1"
-                            oninput="updateRageDelay(this.value)">
                     </div>
 
-                    <div class="slider-container">
-                        <div class="slider-header">
-                            <div class="slider-label">Rage Distance</div>
-                            <div class="slider-value" id="rageDistanceValue">200m</div>
+                    <div class="panel">
+                        <div class="slider-container">
+                            <div class="slider-header">
+                                <div class="slider-label">Rage Distance</div>
+                                <div class="slider-value" id="rageDistanceValue">200m</div>
+                            </div>
+                            <input type="range" class="slider" id="rageDistanceSlider" min="20" max="500" value="200"
+                                oninput="updateRageDistance(this.value)">
                         </div>
-                        <input type="range" class="slider" id="rageDistanceSlider" min="20" max="500" value="200"
-                            oninput="updateRageDistance(this.value)">
                     </div>
 
-                    <div class="slider-container">
-                        <div class="slider-header">
-                            <div class="slider-label">Rage Prediction</div>
-                            <div class="slider-value" id="ragePredictionValue">40%</div>
+                    <div class="panel">
+                        <div class="slider-container">
+                            <div class="slider-header">
+                                <div class="slider-label">Rage Prediction</div>
+                                <div class="slider-value" id="ragePredictionValue">40%</div>
+                            </div>
+                            <input type="range" class="slider" id="ragePredictionSlider" min="0" max="100" value="40"
+                                oninput="updateRagePrediction(this.value)">
                         </div>
-                        <input type="range" class="slider" id="ragePredictionSlider" min="0" max="100" value="40"
-                            oninput="updateRagePrediction(this.value)">
                     </div>
 
-                    <div class="slider-container">
-                        <div class="slider-header">
-                            <div class="slider-label">Head Delay</div>
-                            <div class="slider-value" id="rageHeadDelayValue">Direct Head</div>
+                    <div class="panel">
+                        <div class="slider-container">
+                            <div class="slider-header">
+                                <div class="slider-label">Head Delay</div>
+                                <div class="slider-value" id="rageHeadDelayValue">Direct Head</div>
+                            </div>
+                            <input type="range" class="slider" id="rageHeadDelaySlider" min="0" max="3000" step="50" value="0"
+                                oninput="updateRageHeadDelay(this.value)">
                         </div>
-                        <input type="range" class="slider" id="rageHeadDelaySlider" min="0" max="3000" step="50" value="0"
-                            oninput="updateRageHeadDelay(this.value)">
                     </div>
 
                     <div class="setting-item">
@@ -814,7 +964,10 @@
                         <div class="dropdown">
                             <div class="dropdown-btn" onclick="toggleDropdown('rageTarget')">
                                 <span id="rageTargetText">Head</span>
-                                <i class="fas fa-chevron-down"></i>
+                                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M6 9l6 6 6-6" />
+                                </svg>
                             </div>
                             <div class="dropdown-menu" id="rageTargetMenu">
                                 <div class="dropdown-item" onclick="selectRageHitbox('head')">Head</div>
@@ -828,25 +981,33 @@
                 <!-- Fair Aimbot Controls -->
                 <div id="fairControls" class="hidden">
                     <div class="section-header">FAIR BRUTALITY</div>
-                    <div style="display: flex; gap: 8px; margin-bottom: 16px;">
+                    <div class="btn-row">
                         <div class="brutality-btn active" id="brutalLow" onclick="setBrutality(0)">LOW</div>
                         <div class="brutality-btn" id="brutalMid" onclick="setBrutality(1)">MID</div>
                         <div class="brutality-btn" id="brutalHigh" onclick="setBrutality(2)">HIGH</div>
                     </div>
+                </div>
 
+                <!-- Shared target selector (Fair / External) -->
+                <div id="hitboxControls" class="hidden">
                     <div class="setting-item">
                         <div class="setting-left">
-                            <div class="setting-title">Target Body Part</div>
+                            <div class="setting-title" id="hitboxTitle">Target Body Part</div>
                             <div class="setting-desc">Select aimbot target area</div>
                         </div>
                         <div class="dropdown">
                             <div class="dropdown-btn" onclick="toggleDropdown('fairTarget')">
                                 <span id="fairTargetText">Head</span>
-                                <i class="fas fa-chevron-down"></i>
+                                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M6 9l6 6 6-6" />
+                                </svg>
                             </div>
                             <div class="dropdown-menu" id="fairTargetMenu">
                                 <div class="dropdown-item" onclick="selectFairTarget('head')">Head</div>
                                 <div class="dropdown-item" onclick="selectFairTarget('neck')">Neck</div>
+                                <div class="dropdown-item" onclick="selectFairTarget('leftneck')">Left Neck</div>
+                                <div class="dropdown-item" onclick="selectFairTarget('rightneck')">Right Neck</div>
                             </div>
                         </div>
                     </div>
@@ -856,13 +1017,15 @@
                 <div id="colliderControls" class="hidden">
                     <div class="section-header">COLLIDER CONFIGURATION</div>
 
-                    <div class="slider-container">
-                        <div class="slider-header">
-                            <div class="slider-label">Collider Delay</div>
-                            <div class="slider-value" id="colliderDelayValue">0ms</div>
+                    <div class="panel">
+                        <div class="slider-container">
+                            <div class="slider-header">
+                                <div class="slider-label">Collider Delay</div>
+                                <div class="slider-value" id="colliderDelayValue">0ms</div>
+                            </div>
+                            <input type="range" class="slider" id="colliderDelaySlider" min="0" max="400" value="0"
+                                oninput="updateColliderDelay(this.value)">
                         </div>
-                        <input type="range" class="slider" id="colliderDelaySlider" min="0" max="400" value="0"
-                            oninput="updateColliderDelay(this.value)">
                     </div>
                 </div>
 
@@ -877,16 +1040,29 @@
                         </div>
                         <input type="number" id="aimOnHeadInput" class="setting-input" min="50" max="500" value="100"
                             onchange="updateAimOnHead(this.value)"
-                            style="border-radius: 10px; padding: 8px 12px; font-size: 14px; width: 80px; text-align: center;">
+                            style="border-radius: 12px; padding: 10px 10px; font-size: 14px; width: 92px; text-align: center; min-height: 44px;">
                     </div>
 
-                    <div class="slider-container">
-                        <div class="slider-header">
-                            <div class="slider-label">Drag Threshold</div>
-                            <div class="slider-value" id="dragThresholdValue">5</div>
+                    <div class="panel">
+                        <div class="slider-container">
+                            <div class="slider-header">
+                                <div class="slider-label">Drag Delay</div>
+                                <div class="slider-value" id="dragDelayValue">80ms</div>
+                            </div>
+                            <input type="range" class="slider" id="dragDelaySlider" min="0" max="300" value="80"
+                                oninput="updateDragDelay(this.value)">
                         </div>
-                        <input type="range" class="slider" id="dragThresholdSlider" min="1" max="20" value="5"
-                            oninput="updateDragThreshold(this.value)">
+                    </div>
+
+                    <div class="panel">
+                        <div class="slider-container">
+                            <div class="slider-header">
+                                <div class="slider-label">Drag Threshold</div>
+                                <div class="slider-value" id="dragThresholdValue">5</div>
+                            </div>
+                            <input type="range" class="slider" id="dragThresholdSlider" min="1" max="20" value="5"
+                                oninput="updateDragThreshold(this.value)">
+                        </div>
                     </div>
                 </div>
 
@@ -965,7 +1141,7 @@
                     </div>
                 </div>
 
-                <div class="setting-item" onclick="refreshEntity()">>
+                <div class="setting-item" onclick="refreshEntity()">
                     <div class="setting-left">
                         <div class="setting-title">Refresh Entity</div>
                         <div class="setting-desc">Refresh game entities</div>
@@ -1048,7 +1224,7 @@
                         </div>
                         <div class="keybind-selector">
                             <div class="keybind-key" id="aimbotKey">None</div>
-                            <div class="keybind-set-btn" onclick="setKeybind('aimbot')">SET</div>
+                            <div class="keybind-set-btn" onclick="setKeybind('aimbot', this)">SET</div>
                         </div>
                     </div>
 
@@ -1059,7 +1235,7 @@
                         </div>
                         <div class="keybind-selector">
                             <div class="keybind-key" id="espKey">None</div>
-                            <div class="keybind-set-btn" onclick="setKeybind('esp')">SET</div>
+                            <div class="keybind-set-btn" onclick="setKeybind('esp', this)">SET</div>
                         </div>
                     </div>
 
@@ -1070,7 +1246,7 @@
                         </div>
                         <div class="keybind-selector">
                             <div class="keybind-key" id="sniperKey">None</div>
-                            <div class="keybind-set-btn" onclick="setKeybind('sniper')">SET</div>
+                            <div class="keybind-set-btn" onclick="setKeybind('sniper', this)">SET</div>
                         </div>
                     </div>
 
@@ -1081,7 +1257,7 @@
                         </div>
                         <div class="keybind-selector">
                             <div class="keybind-key" id="bypassKey">None</div>
-                            <div class="keybind-set-btn" onclick="setKeybind('bypass')">SET</div>
+                            <div class="keybind-set-btn" onclick="setKeybind('bypass', this)">SET</div>
                         </div>
                     </div>
                 </div>
@@ -1101,35 +1277,55 @@
             <div id="console-tab" class="tab-content">
                 <div class="section-header">SYSTEM CONSOLE</div>
 
-                <div class="info-card" style="height: 400px; overflow-y: auto; font-family: monospace;">
-                    <div id="consoleOutput" style="font-size: 12px; line-height: 1.4;">
+                <div class="info-card console-card">
+                    <div id="consoleOutput" style="font-size: 12.5px; line-height: 1.5;">
                         <div>[12:00:00] AIM-X Controller initialized</div>
                         <div>[12:00:01] Waiting for connection...</div>
                     </div>
                 </div>
 
                 <button class="btn secondary" onclick="clearConsole()">
-                    <i class="fas fa-trash"></i> Clear Console
+                    <svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 7h16M9 7V5h6v2M6.5 7l1 13h9l1-13" />
+                    </svg>
+                    Clear Console
                 </button>
             </div>
         </div>
 
         <!-- Bottom Navigation -->
         <div class="bottom-nav">
-            <div class="nav-item active" onclick="switchBottomTab('controls')">
-                <i class="fas fa-gamepad"></i>
+            <div class="nav-item active" onclick="switchBottomTab('controls', this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <rect x="2" y="7" width="20" height="11" rx="5" />
+                    <path d="M7 11v3M5.5 12.5h3M15.5 12h.01M18 14h.01" />
+                </svg>
                 <span>Controls</span>
             </div>
-            <div class="nav-item" onclick="switchBottomTab('monitoring')">
-                <i class="fas fa-chart-line"></i>
+            <div class="nav-item" onclick="switchBottomTab('monitoring', this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M3 17l5-5 4 3 7-8" />
+                    <path d="M14 7h5v5" />
+                </svg>
                 <span>Status</span>
             </div>
-            <div class="nav-item" onclick="switchBottomTab('settings')">
-                <i class="fas fa-cog"></i>
+            <div class="nav-item" onclick="switchBottomTab('settings', this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3.2" />
+                    <path d="M12 2.8v2.4M12 18.8v2.4M4.5 4.5l1.7 1.7M17.8 17.8l1.7 1.7M2.8 12h2.4M18.8 12h2.4M4.5 19.5l1.7-1.7M17.8 6.2l1.7-1.7" />
+                </svg>
                 <span>Settings</span>
             </div>
-            <div class="nav-item" onclick="switchBottomTab('console')">
-                <i class="fas fa-terminal"></i>
+            <div class="nav-item" onclick="switchBottomTab('console', this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <rect x="2.5" y="4" width="19" height="16" rx="3" />
+                    <path d="M7 9.5l3 2.5-3 2.5M12.5 15h4.5" />
+                </svg>
                 <span>Console</span>
             </div>
         </div>
@@ -1149,9 +1345,9 @@
         // State management
         let gameState = {
             aimbot: {
-                active: false, // FIXED: Changed from 'enabled' to 'active' to match MainActivity.kt
-                type: 'none', // Back to 'none' as default
-                fov: 12, // FOV field for aimbot
+                active: false, // matches MainActivity.kt packet builder
+                type: 'none',
+                fov: 12,
                 rageFov: 120,       // screen-space FOV for REAL/Rage
                 rageDelay: 1,       // worker sleep between aim writes (ms)
                 rageDistance: 200,  // max target distance
@@ -1161,28 +1357,29 @@
                 delay: 0,
                 sniperScope: false,
                 fairBrutality: 0, // 0=LOW, 1=MID, 2=HIGH
-                fairTargetBone: 0, // Target bone for fair aimbot
-                fairDelay: 6, // Fair delay field
-                colliderDelay: 0
+                fairTargetBone: 0,
+                fairDelay: 6,
+                colliderDelay: 0,
+                dragDelay: 80
             },
             externalAimbot: {
                 enabled: false,
                 aimOnHeadMs: 100,
                 dragDelay: 80,
-                dragThreshold: 5, // Drag threshold slider (1-20)
+                dragThreshold: 5,
                 fov: 60,
                 distance: 200,
                 ignoreKnocked: true,
                 ignoreBots: false
             },
             esp: {
-                active: false, // FIXED: Changed from 'enabled' to 'active' to match MainActivity.kt
+                active: false,
                 box: false,
                 lines: false,
                 health: false,
                 distance: false,
                 names: false,
-                info: false, // Added for ESP Info toggle
+                info: false,
                 maxDistance: 200,
                 color: 'red'
             },
@@ -1190,7 +1387,7 @@
                 bypass: false,
                 memory: false,
                 entity: false,
-                memoryInitializing: false // Track memory initialization state
+                memoryInitializing: false
             },
             keybinds: {
                 enabled: false,
@@ -1208,65 +1405,119 @@
         // Track current control tab to fix the bug
         let currentControlTab = 'aimbot';
 
+        function closeAllDropdowns() {
+            document.querySelectorAll('.dropdown-menu').forEach(menu => {
+                menu.classList.remove('active');
+                menu.style.position = '';
+                menu.style.left = '';
+                menu.style.right = '';
+                menu.style.top = '';
+                menu.style.bottom = '';
+                menu.style.width = '';
+            });
+        }
+
+        // Keep the open menu inside the viewport so every option stays selectable,
+        // even when the control sits close to the bottom navigation bar.
+        function positionDropdown(menu) {
+            const btn = menu._sourceButton || menu.previousElementSibling;
+            if (!btn || !btn.getBoundingClientRect) return;
+
+            const rect = btn.getBoundingClientRect();
+            const menuWidth = Math.max(rect.width, 190);
+            const maxHeight = 260;
+
+            menu.style.position = 'fixed';
+            menu.style.marginTop = '0px';
+            menu.style.maxHeight = maxHeight + 'px';
+            menu.style.overflowY = 'auto';
+            menu.style.zIndex = '9999';
+            menu.style.width = menuWidth + 'px';
+            menu.style.minWidth = '0';
+
+            let left = rect.left;
+            if (left + menuWidth > window.innerWidth - 8) {
+                left = Math.max(8, window.innerWidth - menuWidth - 8);
+            }
+            if (left < 8) left = 8;
+            menu.style.left = Math.round(left) + 'px';
+            menu.style.right = 'auto';
+
+            const menuHeight = Math.min(menu.scrollHeight || maxHeight, maxHeight);
+            const spaceBelow = window.innerHeight - rect.bottom - 8;
+            const spaceAbove = rect.top - 8;
+
+            if (spaceBelow < menuHeight && spaceAbove > menuHeight) {
+                menu.style.bottom = Math.round(window.innerHeight - rect.top + 6) + 'px';
+                menu.style.top = 'auto';
+            } else {
+                menu.style.top = Math.round(rect.bottom + 6) + 'px';
+                menu.style.bottom = 'auto';
+            }
+        }
+
         // Tab switching for main content (Aimbot/ESP at top)
-        function switchControlTab(tabName) {
+        function switchControlTab(tabName, btnEl) {
             console.log('Switching to tab:', tabName);
 
-            // Remember the current control tab
             currentControlTab = tabName;
 
-            // Update control tab buttons
-            document.querySelector('.content .tab-nav').querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
+            const tabNav = document.querySelector('.content .tab-nav');
+            tabNav.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            if (btnEl && btnEl.classList) {
+                btnEl.classList.add('active');
+            } else {
+                tabNav.querySelectorAll('.tab-btn').forEach(btn => {
+                    if (btn.textContent.trim().toLowerCase() === tabName) btn.classList.add('active');
+                });
+            }
 
-            // Update control sections - use 'active' class instead of '#1'
             document.querySelectorAll('.control-section').forEach(section => {
                 section.classList.remove('active');
-                console.log('Deactivated section:', section.id);
             });
 
             const targetSection = document.getElementById(tabName + '-controls');
             if (targetSection) {
                 targetSection.classList.add('active');
-                console.log('Activated section:', targetSection.id);
-            } else {
-                console.log('Section not found:', tabName + '-controls');
             }
 
+            document.getElementById('contentScroll').scrollTop = 0;
+            closeAllDropdowns();
             log(`Switched to ${tabName.toUpperCase()} controls`);
         }
 
         // Tab switching for bottom navigation (Controls/Monitoring/Settings/Console)
-        function switchBottomTab(tabName) {
-            // Update bottom nav buttons
+        function switchBottomTab(tabName, el) {
+            const activeItem = (el && el.closest) ? el.closest('.nav-item') : null;
             document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
-            event.target.classList.add('active');
+            if (activeItem) activeItem.classList.add('active');
+
+            closeAllDropdowns();
 
             if (tabName === 'controls') {
-                // Show the main content with Aimbot/ESP tabs
                 document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
                 document.querySelector('.content .tab-nav').style.display = 'flex';
 
-                // FIXED: Restore the last selected control tab instead of always defaulting to aimbot
+                // Restore the last selected control tab instead of always defaulting to aimbot
                 document.querySelectorAll('.control-section').forEach(section => section.classList.remove('active'));
-                document.getElementById(currentControlTab + '-controls').classList.add('active');
+                const restore = document.getElementById(currentControlTab + '-controls');
+                if (restore) restore.classList.add('active');
 
-                // Also update the control tab button states
                 document.querySelector('.content .tab-nav').querySelectorAll('.tab-btn').forEach(btn => {
                     btn.classList.remove('active');
-                    if (btn.textContent.toLowerCase() === currentControlTab) {
+                    if (btn.textContent.trim().toLowerCase() === currentControlTab) {
                         btn.classList.add('active');
                     }
                 });
-
             } else {
-                // Show specific tab content and hide the Aimbot/ESP nav
                 document.querySelector('.content .tab-nav').style.display = 'none';
                 document.querySelectorAll('.control-section').forEach(section => section.classList.remove('active'));
                 document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
-                document.getElementById(tabName + '-tab').classList.add('active');
+                const target = document.getElementById(tabName + '-tab');
+                if (target) target.classList.add('active');
             }
 
+            document.getElementById('contentScroll').scrollTop = 0;
             log(`Switched to ${tabName.toUpperCase()}`);
         }
 
@@ -1291,14 +1542,13 @@
         }
 
         // Setup all toggles
-        setupToggle('aimbotToggle', 'aimbot', 'active'); // FIXED: Changed to 'active'
+        setupToggle('aimbotToggle', 'aimbot', 'active');
         setupToggle('sniperToggle', 'aimbot', 'sniperScope');
-        setupToggle('espToggle', 'esp', 'active'); // FIXED: Changed to 'active'
+        setupToggle('espToggle', 'esp', 'active');
         setupToggle('boxToggle', 'esp', 'box');
         setupToggle('linesToggle', 'esp', 'lines');
         setupToggle('healthToggle', 'esp', 'health');
         setupToggle('distanceToggle', 'esp', 'distance');
-        // namesToggle handled separately below
 
         // Special handler for Info Box toggle - enables info box above enemy head
         document.getElementById('namesToggle').addEventListener('click', function () {
@@ -1315,36 +1565,55 @@
         // Dropdown functions
         function toggleDropdown(id) {
             const menu = document.getElementById(id + 'Menu');
-            if (menu) {
-                menu.classList.toggle('active');
+            if (!menu) return;
+
+            // Move the menu under <body> so `position: fixed` stays viewport-relative.
+            // Parent cards use backdrop-filter, which would otherwise become the
+            // containing block for fixed positioned children and push the menu
+            // off-screen when the list is scrolled.
+            if (!menu._sourceButton) {
+                menu._sourceButton = menu.previousElementSibling;
+                document.body.appendChild(menu);
             }
+
+            const isOpen = menu.classList.contains('active');
+            closeAllDropdowns();
+            if (isOpen) return;
+
+            menu.classList.add('active');
+            positionDropdown(menu);
         }
 
         function selectAimbotType(type) {
+            // PC packet types: real / head / fair / collider / external.
+            // "Real" now uses the PC REAL type (byte 1), which runs AimbotRage.
+            const labels = {
+                none: 'None',
+                real: 'Real',
+                fair: 'Fair',
+                collider: 'Collider',
+                external: 'External'
+            };
+
             gameState.aimbot.type = type;
             const textEl = document.getElementById('aimbotTypeText');
             if (textEl) {
-                textEl.textContent = type.charAt(0).toUpperCase() + type.slice(1);
+                textEl.textContent = labels[type] || type;
             }
-            const menu = document.getElementById('aimbotTypeMenu');
-            if (menu) {
-                menu.classList.remove('active');
-            }
+            closeAllDropdowns();
 
             // Auto-enable aimbot when a valid type is selected (not 'none')
+            const aimbotToggle = document.getElementById('aimbotToggle');
             if (type !== 'none') {
-                const aimbotToggle = document.getElementById('aimbotToggle');
                 if (aimbotToggle && !aimbotToggle.classList.contains('active')) {
                     aimbotToggle.classList.add('active');
-                    gameState.aimbot.active = true; // FIXED: Changed to 'active'
+                    gameState.aimbot.active = true;
                     log(`Aimbot automatically enabled with ${type.toUpperCase()} type`);
                 }
             } else {
-                // If 'none' is selected, disable aimbot
-                const aimbotToggle = document.getElementById('aimbotToggle');
                 if (aimbotToggle && aimbotToggle.classList.contains('active')) {
                     aimbotToggle.classList.remove('active');
-                    gameState.aimbot.active = false; // FIXED: Changed to 'active'
+                    gameState.aimbot.active = false;
                     log(`Aimbot disabled (type set to NONE)`);
                 }
             }
@@ -1357,17 +1626,19 @@
         }
 
         function selectFairTarget(target) {
-            gameState.aimbot.fairTargetBone = target === 'head' ? 0 : 1; // 0=head, 1=neck
+            // Same wire byte is used by FAIR (0=head, 1=neck) and by the
+            // external collider aimbot (0=head, 1=neck, 2=left neck, 3=right neck).
+            const boneValues = { head: 0, neck: 1, leftneck: 2, rightneck: 3 };
+            const boneLabels = { head: 'Head', neck: 'Neck', leftneck: 'Left Neck', rightneck: 'Right Neck' };
+            gameState.aimbot.fairTargetBone = boneValues[target] !== undefined ? boneValues[target] : 0;
+
             const textEl = document.getElementById('fairTargetText');
             if (textEl) {
-                textEl.textContent = target.charAt(0).toUpperCase() + target.slice(1);
+                textEl.textContent = boneLabels[target] || 'Head';
             }
-            const menu = document.getElementById('fairTargetMenu');
-            if (menu) {
-                menu.classList.remove('active');
-            }
+            closeAllDropdowns();
 
-            log(`Fair aimbot target set to ${target.toUpperCase()}`);
+            log(`Aim target set to ${boneLabels[target] || 'Head'}`);
             sendState();
         }
 
@@ -1375,8 +1646,14 @@
             // Hide all advanced controls first
             document.getElementById('fairControls').classList.add('hidden');
             document.getElementById('realControls').classList.add('hidden');
+            document.getElementById('hitboxControls').classList.add('hidden');
             document.getElementById('colliderControls').classList.add('hidden');
             document.getElementById('externalControls').classList.add('hidden');
+
+            const hitboxTitle = document.getElementById('hitboxTitle');
+            if (hitboxTitle) {
+                hitboxTitle.textContent = type === 'external' ? 'Aim Hitbox' : 'Target Body Part';
+            }
 
             // Show controls based on type
             switch (type) {
@@ -1385,16 +1662,18 @@
                     break;
                 case 'fair':
                     document.getElementById('fairControls').classList.remove('hidden');
+                    document.getElementById('hitboxControls').classList.remove('hidden');
                     break;
                 case 'collider':
                     document.getElementById('colliderControls').classList.remove('hidden');
                     break;
                 case 'external':
+                    document.getElementById('hitboxControls').classList.remove('hidden');
                     document.getElementById('externalControls').classList.remove('hidden');
                     break;
                 case 'none':
                 default:
-                    // All controls remain hidden for 'none' or invalid types
+                    // All controls remain hidden for 'none' / invalid types
                     break;
             }
         }
@@ -1448,6 +1727,7 @@
             if (textEl) textEl.textContent = labels[hitbox] || 'Head';
             const menu = document.getElementById('rageTargetMenu');
             if (menu) menu.classList.remove('active');
+            if (typeof closeAllDropdowns === 'function') closeAllDropdowns();
             sendState();
         }
 
@@ -1455,7 +1735,6 @@
         function setBrutality(level) {
             gameState.aimbot.fairBrutality = level;
 
-            // Update button states
             document.querySelectorAll('.brutality-btn').forEach(btn => btn.classList.remove('active'));
 
             if (level === 0) document.getElementById('brutalLow').classList.add('active');
@@ -1464,6 +1743,16 @@
 
             const names = ['LOW', 'MID', 'HIGH'];
             log(`Fair brutality set to ${names[level]}`);
+            sendState();
+        }
+
+        // Field of View
+        function updateFov(value) {
+            const fov = parseInt(value);
+            gameState.aimbot.fov = fov;
+            gameState.externalAimbot.fov = fov;
+            const fovValue = document.getElementById('fovValue');
+            if (fovValue) fovValue.textContent = fov;
             sendState();
         }
 
@@ -1493,23 +1782,15 @@
             sendState();
         }
 
-        // ESP Functions - removed updateEspDistance and selectEspColor since controls were removed
-
-        // Slider functions
-        function updateDelay(value) {
-            gameState.aimbot.delay = parseInt(value);
-            const delayValue = document.getElementById('delayValue');
-            if (delayValue) {
-                delayValue.textContent = value + 'ms';
-            }
-            sendState();
-        }
-        function updateDelay(value) {
-            gameState.aimbot.delay = parseInt(value);
-            const delayValue = document.getElementById('delayValue');
-            if (delayValue) {
-                delayValue.textContent = value + 'ms';
-            }
+        // Drag delay is read from aimbot.dragDelay by the packet builder,
+        // so mirror it into both sections of the state.
+        function updateDragDelay(value) {
+            const delay = parseInt(value);
+            gameState.externalAimbot.dragDelay = delay;
+            gameState.aimbot.dragDelay = delay;
+            const dragDelayValue = document.getElementById('dragDelayValue');
+            if (dragDelayValue) dragDelayValue.textContent = delay + 'ms';
+            log(`Drag Delay set to ${delay}ms`);
             sendState();
         }
 
@@ -1538,20 +1819,20 @@
         // Keybinds functions
         function toggleKeybinds() {
             const btn = document.getElementById('keybindsBtn');
-            const keybimdsList = document.getElementById('keybindsList');
+            const keybindsList = document.getElementById('keybindsList');
             const isEnabled = btn.classList.contains('enabled');
 
             if (isEnabled) {
                 btn.classList.remove('enabled');
                 btn.classList.add('disabled');
                 btn.textContent = 'DISABLED';
-                keybimdsList.classList.add('hidden');
+                keybindsList.classList.add('hidden');
                 gameState.keybinds.enabled = false;
             } else {
                 btn.classList.remove('disabled');
                 btn.classList.add('enabled');
                 btn.textContent = 'ENABLED';
-                keybimdsList.classList.remove('hidden');
+                keybindsList.classList.remove('hidden');
                 gameState.keybinds.enabled = true;
             }
 
@@ -1561,9 +1842,9 @@
 
         let currentKeybindSetting = null;
 
-        function setKeybind(type) {
+        function setKeybind(type, btnEl) {
             currentKeybindSetting = type;
-            const button = event.target;
+            const button = btnEl || event.target;
             button.textContent = 'PRESS KEY';
             button.style.background = 'var(--accent-blue)';
             button.style.color = 'white';
@@ -1587,8 +1868,8 @@
             const buttons = document.querySelectorAll('.keybind-set-btn');
             buttons.forEach(btn => {
                 btn.textContent = 'SET';
-                btn.style.background = 'var(--bg-secondary)';
-                btn.style.color = 'var(--text-secondary)';
+                btn.style.background = '';
+                btn.style.color = '';
             });
 
             log(`${currentKeybindSetting} keybind set to ${keyDisplay}`);
@@ -1633,21 +1914,18 @@
                 return;
             }
 
-            // Start initialization - turn button green
             gameState.systemControls.memoryInitializing = true;
             btn.classList.add('initializing');
             btn.textContent = 'INITIALIZING...';
-            btn.style.pointerEvents = 'none'; // Disable clicking during init
+            btn.style.pointerEvents = 'none';
 
-            log('Memory initialization started - button now GREEN');
+            log('Memory initialization started');
 
             if (window.AndroidBridge && window.AndroidBridge.onControlAction) {
                 // Send memory_init action (action code 0x5) to force rescan
                 window.AndroidBridge.onControlAction('memory_init', '');
             }
 
-            // Auto-reset to red after successful completion (simulate completion after logs)
-            // This will be overridden by actual completion detection if implemented
             setTimeout(() => {
                 if (gameState.systemControls.memoryInitializing) {
                     completeMemoryInit();
@@ -1658,19 +1936,17 @@
         function completeMemoryInit() {
             const btn = document.getElementById('memoryInitBtn');
 
-            // Reset to red state
             gameState.systemControls.memoryInitializing = false;
             btn.classList.remove('initializing');
             btn.textContent = 'INITIALIZE';
-            btn.style.pointerEvents = 'auto'; // Re-enable clicking
+            btn.style.pointerEvents = 'auto';
 
-            log('Memory initialization completed - button now RED');
+            log('Memory initialization completed');
         }
 
         // Function to detect memory init completion from logs
         function checkMemoryInitCompletion(logMessage) {
             if (gameState.systemControls.memoryInitializing) {
-                // Check for completion indicators in logs
                 if (logMessage.includes('Memory init') &&
                     (logMessage.includes('completed') ||
                         logMessage.includes('success') ||
@@ -1678,7 +1954,6 @@
                         logMessage.includes('Event ID 8') ||
                         logMessage.includes('cleared'))) {
 
-                    // Add small delay to ensure all cleanup is done
                     setTimeout(() => {
                         completeMemoryInit();
                     }, 2000);
@@ -1697,7 +1972,6 @@
             const output = document.getElementById('consoleOutput');
             if (output) {
                 output.innerHTML = '';
-                // Silent clear - no log message shown
             }
         }
 
@@ -1769,11 +2043,17 @@
         // Close dropdowns when clicking outside
         document.addEventListener('click', function (e) {
             if (!e.target.closest('.dropdown')) {
-                document.querySelectorAll('.dropdown-menu').forEach(menu => {
-                    menu.classList.remove('active');
-                });
+                closeAllDropdowns();
             }
         });
+
+        // Keep menus glued to their trigger while scrolling / resizing
+        const contentScroll = document.getElementById('contentScroll');
+        if (contentScroll) {
+            contentScroll.addEventListener('scroll', closeAllDropdowns, { passive: true });
+        }
+        window.addEventListener('resize', closeAllDropdowns);
+        window.addEventListener('orientationchange', closeAllDropdowns);
 
         // Initialize
         window.onload = function () {

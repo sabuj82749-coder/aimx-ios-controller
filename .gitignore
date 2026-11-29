@@ -14,3 +14,9 @@
 # CI lives at repo-root .github so GitHub Actions auto-detects it (workflow paths are root-relative: ios/...)
 !/.github/
 !/.github/**
+
+# Local iOS build outputs and downloaded artifacts
+ios/build/
+ios/dist/
+ios/github-build/
+ios/*.ipa
