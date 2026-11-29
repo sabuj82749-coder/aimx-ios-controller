@@ -45,7 +45,20 @@ struct ControllerWebView: UIViewRepresentable {
         bridge.webView = webView
 
         if let htmlURL = Bundle.main.url(forResource: "controller", withExtension: "html") {
-            webView.loadFileURL(htmlURL, allowingReadAccessTo: htmlURL.deletingLastPathComponent())
+            // Clear stale WebKit file/data cache before loading so an updated
+            // bundled controller.html never renders the previous UI.
+            let cacheTypes: Set<String> = [
+                WKWebsiteDataTypeDiskCache,
+                WKWebsiteDataTypeMemoryCache
+            ]
+            WKWebsiteDataStore.default().removeData(
+                ofTypes: cacheTypes,
+                modifiedSince: Date.distantPast
+            ) {
+                DispatchQueue.main.async {
+                    webView.loadFileURL(htmlURL, allowingReadAccessTo: htmlURL.deletingLastPathComponent())
+                }
+            }
         }
 
         return webView
