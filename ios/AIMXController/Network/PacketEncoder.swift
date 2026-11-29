@@ -36,25 +36,38 @@ struct PacketEncoder {
 
         // Aimbot section
         if let aimbot = object["aimbot"] as? [String: Any] {
+            let isRage = (aimbot["type"] as? String) == "real"
             var index = 8
             packet[index] = boolByte(aimbot["active"])            // active
             packet[index + 1] = aimbotTypeByte(aimbot["type"])    // type
-            packet[index + 2] = UInt8(clamping: intValue(aimbot["fov"], default: 12) & 0xFF)
+            packet[index + 2] = UInt8(clamping: intValue(isRage ? aimbot["rageFov"] : aimbot["fov"],
+                                                         default: isRage ? 120 : 12) & 0xFF)
             packet[index + 3] = 0                                 // reserved (was realPower)
             packet[index + 4] = boolByte(aimbot["sniperScope"])   // sniperScope
             packet[index + 5] = 0                                 // dragSensitivity (not used)
-            writeInt16LE(intValue(aimbot["dragDelay"], default: 80), into: &packet, at: index + 6)
+            // REAL/Rage reuses this slot for its adjustable delay.
+            writeInt16LE(intValue(isRage ? aimbot["rageDelay"] : aimbot["dragDelay"],
+                                  default: isRage ? 1 : 80), into: &packet, at: index + 6)
 
             index += 8
             let external = object["externalAimbot"] as? [String: Any]
             let aimOnHeadMs = external.flatMap { $0["aimOnHeadMs"] }.map { intValue($0, default: 100) } ?? 100
             let dragThreshold = external.flatMap { $0["dragThreshold"] }.map { intValue($0, default: 5) } ?? 5
 
-            writeInt16LE(aimOnHeadMs, into: &packet, at: index)                     // aimOnHeadMs
-            writeInt16LE(intValue(aimbot["colliderDelay"], default: 0), into: &packet, at: index + 2)
+            // REAL/Rage reuses this slot for head delay:
+            // 0 = direct head, 1-3000ms = body first, then head.
+            let headDelaySlot = isRage
+                ? min(max(intValue(aimbot["rageHeadDelay"], default: 0), 0), 3000)
+                : aimOnHeadMs
+            writeInt16LE(headDelaySlot, into: &packet, at: index)                   // aimOnHead / rage head delay
+            // REAL/Rage reuses these slots for distance, prediction and hitbox.
+            writeInt16LE(intValue(isRage ? aimbot["rageDistance"] : aimbot["colliderDelay"],
+                                  default: isRage ? 200 : 0), into: &packet, at: index + 2)
             writeInt16LE(intValue(aimbot["fairDelay"], default: 6), into: &packet, at: index + 4)
-            packet[index + 6] = UInt8(clamping: intValue(aimbot["fairBrutality"], default: 0) & 0xFF)
-            packet[index + 7] = UInt8(clamping: intValue(aimbot["fairTargetBone"], default: 0) & 0xFF)
+            packet[index + 6] = UInt8(clamping: intValue(isRage ? aimbot["ragePrediction"] : aimbot["fairBrutality"],
+                                                         default: isRage ? 40 : 0) & 0xFF)
+            packet[index + 7] = UInt8(clamping: intValue(isRage ? aimbot["rageHitbox"] : aimbot["fairTargetBone"],
+                                                         default: 0) & 0xFF)
             packet[index + 8] = 0                                // dragLegitBind
             packet[index + 9] = 0                                // dragScopeMode
             packet[index + 10] = UInt8(clamping: dragThreshold & 0xFF)
@@ -121,6 +134,7 @@ struct PacketEncoder {
         guard let v = value else { return 0 }
         let type = v as? String
         switch type {
+        case "real": return 1
         case "head": return 2
         case "fair": return 3
         case "collider": return 4

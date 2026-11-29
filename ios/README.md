@@ -75,6 +75,34 @@ ios/
 > Local-network access: on first launch iOS prompts for local-network
 > permission — grant it or the UDP discovery / TCP connect won't work.
 
+## Build signed IPA from macOS
+
+An Android APK cannot be converted into an iOS IPA. Build the existing iOS
+project instead, then export the archive as a signed IPA.
+
+From this directory on a macOS host with Xcode 15+:
+
+```bash
+TEAM_ID=ABCDE12345 EXPORT_METHOD=development bash scripts/build-ipa.sh
+```
+
+For an ad-hoc or App Store IPA, pass the provisioning profile name too:
+
+```bash
+TEAM_ID=ABCDE12345 EXPORT_METHOD=ad-hoc \
+  PROFILE_NAME="AIMX Controller Ad Hoc" bash scripts/build-ipa.sh
+```
+
+The output is:
+
+```text
+ios/build/ipa/AimXController.ipa
+```
+
+Set `BUNDLE_ID` if you changed the bundle identifier from
+`co.aimx.controller`. For ad-hoc/development installs, the target device UDID
+must be included in the selected provisioning profile.
+
 ## Device → PC protocol cheat-sheet
 
 | Item        | Value                                              |
@@ -83,7 +111,7 @@ ios/
 | UDP         | 1213 broadcast listener (`#1_CONTROLLER_SERVER`)    |
 | LAN sweep   | 1212, 180 ms timeout, 25-IP chunks                 |
 | State pk    | 60-byte LE, magic `AC DC 01 00`, then int32 len     |
-| Aimbot map  | head=2, fair=3, collider=4, external=5              |
+| Aimbot map  | real=1, head=2, fair=3, collider=4, external=5      |
 | Plain cmd   | 10-byte, magic `AC DC 04 00`, action byte           |
 
 Packet building lives in `Network/PacketEncoder.swift` — change it there, not

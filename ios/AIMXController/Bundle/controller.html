@@ -757,6 +757,74 @@
                     </div>
                 </div>
 
+                <!-- Real / Rage Aimbot Controls -->
+                <div id="realControls" class="hidden">
+                    <div class="section-header">RAGE (REAL) CONFIGURATION</div>
+
+                    <div class="slider-container">
+                        <div class="slider-header">
+                            <div class="slider-label">Rage FOV</div>
+                            <div class="slider-value" id="rageFovValue">120</div>
+                        </div>
+                        <input type="range" class="slider" id="rageFovSlider" min="10" max="255" value="120"
+                            oninput="updateRageFov(this.value)">
+                    </div>
+
+                    <div class="slider-container">
+                        <div class="slider-header">
+                            <div class="slider-label">Rage Delay</div>
+                            <div class="slider-value" id="rageDelayValue">1ms</div>
+                        </div>
+                        <input type="range" class="slider" id="rageDelaySlider" min="0" max="100" value="1"
+                            oninput="updateRageDelay(this.value)">
+                    </div>
+
+                    <div class="slider-container">
+                        <div class="slider-header">
+                            <div class="slider-label">Rage Distance</div>
+                            <div class="slider-value" id="rageDistanceValue">200m</div>
+                        </div>
+                        <input type="range" class="slider" id="rageDistanceSlider" min="20" max="500" value="200"
+                            oninput="updateRageDistance(this.value)">
+                    </div>
+
+                    <div class="slider-container">
+                        <div class="slider-header">
+                            <div class="slider-label">Rage Prediction</div>
+                            <div class="slider-value" id="ragePredictionValue">40%</div>
+                        </div>
+                        <input type="range" class="slider" id="ragePredictionSlider" min="0" max="100" value="40"
+                            oninput="updateRagePrediction(this.value)">
+                    </div>
+
+                    <div class="slider-container">
+                        <div class="slider-header">
+                            <div class="slider-label">Head Delay</div>
+                            <div class="slider-value" id="rageHeadDelayValue">Direct Head</div>
+                        </div>
+                        <input type="range" class="slider" id="rageHeadDelaySlider" min="0" max="3000" step="50" value="0"
+                            oninput="updateRageHeadDelay(this.value)">
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-left">
+                            <div class="setting-title">Rage Hitbox</div>
+                            <div class="setting-desc">Target body part for REAL</div>
+                        </div>
+                        <div class="dropdown">
+                            <div class="dropdown-btn" onclick="toggleDropdown('rageTarget')">
+                                <span id="rageTargetText">Head</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="dropdown-menu" id="rageTargetMenu">
+                                <div class="dropdown-item" onclick="selectRageHitbox('head')">Head</div>
+                                <div class="dropdown-item" onclick="selectRageHitbox('chest')">Chest</div>
+                                <div class="dropdown-item" onclick="selectRageHitbox('hip')">Hip</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Fair Aimbot Controls -->
                 <div id="fairControls" class="hidden">
                     <div class="section-header">FAIR BRUTALITY</div>
@@ -1084,6 +1152,12 @@
                 active: false, // FIXED: Changed from 'enabled' to 'active' to match MainActivity.kt
                 type: 'none', // Back to 'none' as default
                 fov: 12, // FOV field for aimbot
+                rageFov: 120,       // screen-space FOV for REAL/Rage
+                rageDelay: 1,       // worker sleep between aim writes (ms)
+                rageDistance: 200,  // max target distance
+                ragePrediction: 40, // 0-100 -> 0-0.30s movement lead
+                rageHitbox: 0,      // 0=head, 1=chest, 2=hip
+                rageHeadDelay: 0,   // 0=direct head, 1-3000=body then head (ms)
                 delay: 0,
                 sniperScope: false,
                 fairBrutality: 0, // 0=LOW, 1=MID, 2=HIGH
@@ -1300,11 +1374,15 @@
         function showAimbotControls(type) {
             // Hide all advanced controls first
             document.getElementById('fairControls').classList.add('hidden');
+            document.getElementById('realControls').classList.add('hidden');
             document.getElementById('colliderControls').classList.add('hidden');
             document.getElementById('externalControls').classList.add('hidden');
 
             // Show controls based on type
             switch (type) {
+                case 'real':
+                    document.getElementById('realControls').classList.remove('hidden');
+                    break;
                 case 'fair':
                     document.getElementById('fairControls').classList.remove('hidden');
                     break;
@@ -1319,6 +1397,58 @@
                     // All controls remain hidden for 'none' or invalid types
                     break;
             }
+        }
+
+        // Real / Rage Aimbot Controls
+        function updateRageFov(value) {
+            const num = parseInt(value, 10);
+            gameState.aimbot.rageFov = num;
+            const label = document.getElementById('rageFovValue');
+            if (label) label.textContent = num;
+            sendState();
+        }
+
+        function updateRageDelay(value) {
+            const num = parseInt(value, 10);
+            gameState.aimbot.rageDelay = num;
+            const label = document.getElementById('rageDelayValue');
+            if (label) label.textContent = num + 'ms';
+            sendState();
+        }
+
+        function updateRageDistance(value) {
+            const num = parseInt(value, 10);
+            gameState.aimbot.rageDistance = num;
+            const label = document.getElementById('rageDistanceValue');
+            if (label) label.textContent = num + 'm';
+            sendState();
+        }
+
+        function updateRagePrediction(value) {
+            const num = parseInt(value, 10);
+            gameState.aimbot.ragePrediction = num;
+            const label = document.getElementById('ragePredictionValue');
+            if (label) label.textContent = num + '%';
+            sendState();
+        }
+
+        function updateRageHeadDelay(value) {
+            const num = parseInt(value, 10);
+            gameState.aimbot.rageHeadDelay = num;
+            const label = document.getElementById('rageHeadDelayValue');
+            if (label) label.textContent = num === 0 ? 'Direct Head' : (num / 1000).toFixed(1) + 's';
+            sendState();
+        }
+
+        function selectRageHitbox(hitbox) {
+            const values = { head: 0, chest: 1, hip: 2 };
+            const labels = { head: 'Head', chest: 'Chest', hip: 'Hip' };
+            gameState.aimbot.rageHitbox = values[hitbox] !== undefined ? values[hitbox] : 0;
+            const textEl = document.getElementById('rageTargetText');
+            if (textEl) textEl.textContent = labels[hitbox] || 'Head';
+            const menu = document.getElementById('rageTargetMenu');
+            if (menu) menu.classList.remove('active');
+            sendState();
         }
 
         // Fair Aimbot Brutality
