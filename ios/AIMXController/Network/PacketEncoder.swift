@@ -41,13 +41,13 @@ struct PacketEncoder {
             packet[index] = boolByte(aimbot["active"])            // active
             packet[index + 1] = aimbotTypeByte(aimbot["type"])    // type
             packet[index + 2] = UInt8(clamping: intValue(isRage ? aimbot["rageFov"] : aimbot["fov"],
-                                                         default: isRage ? 120 : 12) & 0xFF)
+                                                         default: isRage ? 120 : 60) & 0xFF)
             packet[index + 3] = 0                                 // reserved (was realPower)
             packet[index + 4] = boolByte(aimbot["sniperScope"])   // sniperScope
             packet[index + 5] = 0                                 // dragSensitivity (not used)
             // REAL/Rage reuses this slot for its adjustable delay.
             writeInt16LE(intValue(isRage ? aimbot["rageDelay"] : aimbot["dragDelay"],
-                                  default: isRage ? 1 : 80), into: &packet, at: index + 6)
+                                  default: isRage ? 1 : 60), into: &packet, at: index + 6)
 
             index += 8
             let external = object["externalAimbot"] as? [String: Any]
@@ -63,7 +63,7 @@ struct PacketEncoder {
             // REAL/Rage reuses these slots for distance, prediction and hitbox.
             writeInt16LE(intValue(isRage ? aimbot["rageDistance"] : aimbot["colliderDelay"],
                                   default: isRage ? 200 : 0), into: &packet, at: index + 2)
-            writeInt16LE(intValue(aimbot["fairDelay"], default: 6), into: &packet, at: index + 4)
+            writeInt16LE(intValue(aimbot["fairDelay"], default: 150), into: &packet, at: index + 4)
             packet[index + 6] = UInt8(clamping: intValue(isRage ? aimbot["ragePrediction"] : aimbot["fairBrutality"],
                                                          default: isRage ? 40 : 0) & 0xFF)
             packet[index + 7] = UInt8(clamping: intValue(isRage ? aimbot["rageHitbox"] : aimbot["fairTargetBone"],

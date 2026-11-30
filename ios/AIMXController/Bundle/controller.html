@@ -890,9 +890,9 @@
                     <div class="slider-container">
                         <div class="slider-header">
                             <div class="slider-label">FOV</div>
-                            <div class="slider-value" id="fovValue">12</div>
+                            <div class="slider-value" id="fovValue">60</div>
                         </div>
-                        <input type="range" class="slider" id="fovSlider" min="1" max="100" value="12"
+                        <input type="range" class="slider" id="fovSlider" min="1" max="255" value="60"
                             oninput="updateFov(this.value)">
                     </div>
                 </div>
@@ -986,6 +986,63 @@
                         <div class="brutality-btn" id="brutalMid" onclick="setBrutality(1)">MID</div>
                         <div class="brutality-btn" id="brutalHigh" onclick="setBrutality(2)">HIGH</div>
                     </div>
+
+                    <div class="section-header">FAIR COLLIDER CONFIG</div>
+
+                    <div class="panel">
+                        <div class="slider-container">
+                            <div class="slider-header">
+                                <div class="slider-label">Fair FOV</div>
+                                <div class="slider-value" id="fairFovValue">60</div>
+                            </div>
+                            <input type="range" class="slider" id="fairFovSlider" min="1" max="255" value="60"
+                                oninput="updateFairFov(this.value)">
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="slider-container">
+                            <div class="slider-header">
+                                <div class="slider-label">Fair Distance</div>
+                                <div class="slider-value" id="fairDistanceValue">150m</div>
+                            </div>
+                            <input type="range" class="slider" id="fairDistanceSlider" min="20" max="500" value="150"
+                                oninput="updateFairDistance(this.value)">
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="slider-container">
+                            <div class="slider-header">
+                                <div class="slider-label">Drag Delay</div>
+                                <div class="slider-value" id="fairDragDelayValue">60ms</div>
+                            </div>
+                            <input type="range" class="slider" id="fairDragDelaySlider" min="0" max="200" value="60"
+                                oninput="updateFairDragDelay(this.value)">
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="slider-container">
+                            <div class="slider-header">
+                                <div class="slider-label">Aim Hold</div>
+                                <div class="slider-value" id="fairHoldValue">100ms</div>
+                            </div>
+                            <input type="range" class="slider" id="fairHoldSlider" min="0" max="500" value="100"
+                                oninput="updateFairHold(this.value)">
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="slider-container">
+                            <div class="slider-header">
+                                <div class="slider-label">Drag Threshold</div>
+                                <div class="slider-value" id="fairDragThresholdValue">5</div>
+                            </div>
+                            <input type="range" class="slider" id="fairDragThresholdSlider" min="1" max="20" value="5"
+                                oninput="updateFairDragThreshold(this.value)">
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Shared target selector (Fair / External) -->
@@ -1047,9 +1104,9 @@
                         <div class="slider-container">
                             <div class="slider-header">
                                 <div class="slider-label">Drag Delay</div>
-                                <div class="slider-value" id="dragDelayValue">80ms</div>
+                                <div class="slider-value" id="dragDelayValue">60ms</div>
                             </div>
-                            <input type="range" class="slider" id="dragDelaySlider" min="0" max="300" value="80"
+                            <input type="range" class="slider" id="dragDelaySlider" min="0" max="200" value="60"
                                 oninput="updateDragDelay(this.value)">
                         </div>
                     </div>
@@ -1347,7 +1404,7 @@
             aimbot: {
                 active: false, // matches MainActivity.kt packet builder
                 type: 'none',
-                fov: 12,
+                fov: 60,            // FAIR / collider FOV
                 rageFov: 120,       // screen-space FOV for REAL/Rage
                 rageDelay: 1,       // worker sleep between aim writes (ms)
                 rageDistance: 200,  // max target distance
@@ -1358,17 +1415,17 @@
                 sniperScope: false,
                 fairBrutality: 0, // 0=LOW, 1=MID, 2=HIGH
                 fairTargetBone: 0,
-                fairDelay: 6,
+                fairDelay: 150,     // FAIR max distance
                 colliderDelay: 0,
-                dragDelay: 80
+                dragDelay: 60       // FAIR ramp delay
             },
             externalAimbot: {
                 enabled: false,
                 aimOnHeadMs: 100,
-                dragDelay: 80,
+                dragDelay: 60,
                 dragThreshold: 5,
                 fov: 60,
-                distance: 200,
+                distance: 150,
                 ignoreKnocked: true,
                 ignoreBots: false
             },
@@ -1753,6 +1810,48 @@
             gameState.externalAimbot.fov = fov;
             const fovValue = document.getElementById('fovValue');
             if (fovValue) fovValue.textContent = fov;
+            const fairFovValue = document.getElementById('fairFovValue');
+            if (fairFovValue) fairFovValue.textContent = fov;
+            sendState();
+        }
+
+        function updateFairFov(value) {
+            updateFov(value);
+        }
+
+        // New FAIR collider aimbot controls
+        function updateFairDistance(value) {
+            const distance = parseInt(value);
+            gameState.aimbot.fairDelay = distance;
+            const label = document.getElementById('fairDistanceValue');
+            if (label) label.textContent = distance + 'm';
+            sendState();
+        }
+
+        function updateFairDragDelay(value) {
+            const delay = Math.min(200, Math.max(0, parseInt(value)));
+            gameState.aimbot.dragDelay = delay;
+            gameState.externalAimbot.dragDelay = delay;
+            const label = document.getElementById('fairDragDelayValue');
+            if (label) label.textContent = delay + 'ms';
+            sendState();
+        }
+
+        function updateFairHold(value) {
+            const hold = Math.min(500, Math.max(0, parseInt(value)));
+            gameState.externalAimbot.aimOnHeadMs = hold;
+            const label = document.getElementById('fairHoldValue');
+            if (label) label.textContent = hold + 'ms';
+            sendState();
+        }
+
+        function updateFairDragThreshold(value) {
+            const threshold = Math.min(20, Math.max(1, parseInt(value)));
+            gameState.externalAimbot.dragThreshold = threshold;
+            const label = document.getElementById('fairDragThresholdValue');
+            if (label) label.textContent = threshold;
+            const sharedLabel = document.getElementById('dragThresholdValue');
+            if (sharedLabel) sharedLabel.textContent = threshold;
             sendState();
         }
 
