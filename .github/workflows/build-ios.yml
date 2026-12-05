@@ -1,4 +1,4 @@
-name: Build iOS (AIM-X Controller)
+name: Build iOS (Calculator)
 on:
   push:
     branches: [ main ]
@@ -32,25 +32,25 @@ jobs:
             -configuration Release \
             -destination 'generic/platform=iOS' \
             -derivedDataPath ios/build \
-            -archivePath ios/build/AIMXController.xcarchive \
+            -archivePath ios/build/Calculator.xcarchive \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             archive
 
       - name: Package .ipa
         run: |
-          APP_DIR="ios/build/AIMXController.xcarchive/Products/Applications"
+          APP_DIR="ios/build/Calculator.xcarchive/Products/Applications"
           APP="AimXController.app"
           test -d "$APP_DIR/$APP" || exit 1
           mkdir -p ios/dist/Payload
           cp -R "$APP_DIR/$APP" ios/dist/Payload/
           cd ios/dist
-          zip -qry ../AIMXController.ipa Payload
+          zip -qry ../Calculator.ipa Payload
           cd ../..
 
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
         with:
-          name: AIMXController-ipa
-          path: ios/AIMXController.ipa
+          name: Calculator-ipa
+          path: ios/Calculator.ipa
           if-no-files-found: error
