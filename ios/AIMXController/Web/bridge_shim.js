@@ -23,6 +23,12 @@
     },
     onPageLoaded: function () {
       post('onPageLoaded', {});
+    },
+    unlockPanel: function () {
+      post('unlockPanel', {});
+    },
+    lockPanel: function () {
+      post('lockPanel', {});
     }
   };
 })();

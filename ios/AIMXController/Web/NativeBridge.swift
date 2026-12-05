@@ -75,6 +75,10 @@ final class NativeBridge: NSObject, WKScriptMessageHandler {
             viewModel.sendBypassRequest()
         case "onPageLoaded":
             bridge?.setConnectionStatus(viewModel.connectionState, ip: viewModel.pcIP)
+        case "unlockPanel":
+            viewModel.unlockPanel()
+        case "lockPanel":
+            viewModel.lockPanel()
         default:
             break
         }

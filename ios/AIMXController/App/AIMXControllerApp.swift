@@ -11,7 +11,7 @@ struct AIMXControllerApp: App {
             RootView(viewModel: viewModel, bridgeController: bridgeController)
                 .environmentObject(viewModel)
                 .environmentObject(bridgeController)
-                .preferredColorScheme(.dark)
+                .preferredColorScheme(.light)
         }
     }
 }

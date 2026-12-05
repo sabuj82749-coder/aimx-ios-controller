@@ -5,14 +5,16 @@ struct ConnectScreenView: View {
     @ObservedObject var viewModel: MainViewModel
     @ObservedObject var bridge: WebBridgeController
 
-    private let accent = Color(red: 0.357, green: 0.431, blue: 0.961)      // #5B6EF5
-    private let accentDim = Color(red: 0.545, green: 0.608, blue: 0.969)   // #8B9BF7
-    private let accentViolet = Color(red: 0.486, green: 0.361, blue: 0.906) // #7C5CE7
-    private let glassSurface = Color.white.opacity(0.95)
-    private let hairline = Color.black.opacity(0.10)
-    private let textDim = Color(red: 0.42, green: 0.44, blue: 0.58)        // #6B7094
-    private let textStrong = Color(red: 0.07, green: 0.08, blue: 0.12)     // #12151F
-    private let accentRed = Color(red: 0.906, green: 0.298, blue: 0.298)   // #E74C4C
+    private let accent = Color(red: 0.145, green: 0.388, blue: 0.922)      // #2563EB
+    private let accentDim = Color(red: 0.231, green: 0.510, blue: 0.965)   // #3B82F6
+    private let accentViolet = Color(red: 0.024, green: 0.714, blue: 0.831) // #06B6D4
+    private let glassSurface = Color.white
+    private let hairline = Color(red: 0.886, green: 0.925, blue: 0.984)    // #E2ECFB
+    private let textDim = Color(red: 0.392, green: 0.455, blue: 0.545)     // #64748B
+    private let textStrong = Color(red: 0.059, green: 0.090, blue: 0.165)  // #0F172A
+    private let accentRed = Color(red: 0.863, green: 0.149, blue: 0.149)   // #DC2626
+    private let textFaint = Color(red: 0.580, green: 0.639, blue: 0.722)   // #94A3B8
+    private let cardSoft = Color(red: 0.969, green: 0.980, blue: 1.0)      // #F7FAFF
 
     @State private var pulse = false
     @State private var manualIP: String = ""
@@ -25,34 +27,88 @@ struct ConnectScreenView: View {
         ZStack {
             LinearGradient(
                 colors: [
-                    Color(red: 0.914, green: 0.929, blue: 0.969),   // #E9EDF7
-                    Color(red: 0.941, green: 0.953, blue: 0.976),   // #F0F3F9
-                    Color(red: 0.957, green: 0.941, blue: 0.980)    // #F4F0FA
+                    Color(red: 0.969, green: 0.984, blue: 1.0),     // #F7FBFF
+                    Color(red: 0.933, green: 0.961, blue: 1.0),     // #EEF5FF
+                    Color(red: 0.953, green: 0.973, blue: 1.0)      // #F3F8FF
                 ],
                 startPoint: .top,
                 endPoint: .bottom
             )
             .ignoresSafeArea()
 
+            // Ambient blue glow, matching the Android connect screen.
+            RadialGradient(
+                colors: [accent.opacity(0.14), .clear],
+                center: .top,
+                startRadius: 0,
+                endRadius: 420
+            )
+            .ignoresSafeArea()
+            .allowsHitTesting(false)
+
             VStack(spacing: 0) {
                 // Header
-                VStack(spacing: 4) {
-                    HStack(spacing: 10) {
-                        Circle()
-                            .fill(accent.opacity(isActive ? 0.9 : 0.4))
-                            .frame(width: 7, height: 7)
-                        Text("AIM-X")
-                            .font(.system(size: 18, weight: .bold))
-                            .tracking(3)
-                            .foregroundColor(textStrong)
+                HStack(spacing: 12) {
+                    RoundedRectangle(cornerRadius: 16)
+                        .fill(
+                            LinearGradient(
+                                colors: [accent, accentDim, accentViolet],
+                                startPoint: .topLeading,
+                                endPoint: .bottomTrailing
+                            )
+                        )
+                        .frame(width: 48, height: 48)
+                        .overlay(
+                            Image(systemName: "scope")
+                                .font(.system(size: 23, weight: .bold))
+                                .foregroundColor(.white)
+                        )
+                        .shadow(color: accent.opacity(0.30), radius: 12, x: 0, y: 7)
+
+                    VStack(alignment: .leading, spacing: 3) {
+                        HStack(spacing: 8) {
+                            Text("AIM-X")
+                                .font(.system(size: 21, weight: .heavy))
+                                .tracking(2.5)
+                                .foregroundColor(textStrong)
+                            Text("SECURE")
+                                .font(.system(size: 7, weight: .bold, design: .monospaced))
+                                .tracking(1)
+                                .foregroundColor(accent)
+                                .padding(.horizontal, 7)
+                                .padding(.vertical, 3)
+                                .background(accent.opacity(0.10))
+                                .clipShape(Capsule())
+                                .overlay(Capsule().stroke(accent.opacity(0.18), lineWidth: 1))
+                        }
+                        Text("v1.1 • BLUE SECURE BRIDGE")
+                            .font(.system(size: 9, design: .monospaced))
+                            .tracking(1)
+                            .foregroundColor(textDim)
                     }
-                    Text("v1.0 • AIM-X SECURE BRIDGE")
-                        .font(.system(size: 9, design: .monospaced))
-                        .tracking(1.5)
-                        .foregroundColor(accentDim)
+
+                    Spacer()
+
+                    HStack(spacing: 6) {
+                        Circle()
+                            .fill(isActive ? accent : textFaint)
+                            .frame(width: 6, height: 6)
+                        Text(isActive ? "LIVE" : "IDLE")
+                            .font(.system(size: 9, weight: .bold, design: .monospaced))
+                            .tracking(0.8)
+                            .foregroundColor(isActive ? accent : textDim)
+                    }
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 6)
+                    .background(isActive ? accent.opacity(0.10) : Color.white)
+                    .clipShape(Capsule())
+                    .overlay(
+                        Capsule().stroke(isActive ? accent.opacity(0.22) : hairline, lineWidth: 1)
+                    )
                 }
-                .padding(.top, 24)
-                .padding(.bottom, 16)
+                .padding(.horizontal, 24)
+                .padding(.top, 20)
+                .padding(.bottom, 12)
 
                 Spacer()
 
@@ -110,9 +166,16 @@ struct ConnectScreenView: View {
                                         Dot(color: .white, delay: 0.30)
                                     }
                                 } else {
-                                    Text("⚡")
-                                        .font(.system(size: 28))
-                                        .foregroundColor(accent.opacity(0.5))
+                                    VStack(spacing: 2) {
+                                        Text("⚡")
+                                            .font(.system(size: 28))
+                                            .foregroundColor(accent)
+                                        Text("SCAN")
+                                            .font(.system(size: 8, design: .monospaced))
+                                            .fontWeight(.bold)
+                                            .tracking(1.5)
+                                            .foregroundColor(accent)
+                                    }
                                 }
                             }
                         )
@@ -137,7 +200,7 @@ struct ConnectScreenView: View {
                             .font(.system(size: 11, design: .monospaced))
                             .fontWeight(.bold)
                             .tracking(2)
-                            .foregroundColor(isActive ? accent : accent.opacity(0.5))
+                            .foregroundColor(isActive ? accent : textFaint)
                         Rectangle()
                             .fill(LinearGradient(colors: [accent.opacity(0.35), .clear], startPoint: .leading, endPoint: .trailing))
                             .frame(height: 1)
@@ -149,20 +212,37 @@ struct ConnectScreenView: View {
                         foundDevicesCard
                     }
 
-                    if !isActive {
+                    // Manual IP connection — always available, matching Android.
+                    VStack(spacing: 10) {
                         HStack(spacing: 8) {
-                            TextField("PC IP (e.g. 192.168.1.10)", text: $manualIP)
-                                .font(.system(size: 12, design: .monospaced))
+                            Circle()
+                                .fill(accent)
+                                .frame(width: 6, height: 6)
+                            Text("MANUAL CONNECTION")
+                                .font(.system(size: 10, design: .monospaced))
+                                .fontWeight(.bold)
+                                .tracking(1.2)
+                                .foregroundColor(textStrong)
+                            Spacer()
+                            Text("PORT 1212")
+                                .font(.system(size: 9, design: .monospaced))
+                                .tracking(1)
+                                .foregroundColor(textFaint)
+                        }
+                        Divider().background(hairline)
+                        HStack(spacing: 10) {
+                            TextField("192.168.1.100", text: $manualIP)
+                                .font(.system(size: 13, design: .monospaced))
                                 .keyboardType(.numbersAndPunctuation)
                                 .autocorrectionDisabled()
                                 .textInputAutocapitalization(.never)
                                 .padding(.horizontal, 14)
-                                .frame(height: 46)
-                                .background(glassSurface)
+                                .frame(height: 52)
+                                .background(cardSoft)
                                 .clipShape(RoundedRectangle(cornerRadius: 14))
                                 .overlay(
                                     RoundedRectangle(cornerRadius: 14)
-                                        .stroke(accent.opacity(0.3), lineWidth: 1)
+                                        .stroke(hairline, lineWidth: 1)
                                 )
                             Button(action: {
                                 let trimmed = manualIP.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -171,21 +251,32 @@ struct ConnectScreenView: View {
                                 viewModel.toggleConnection()
                             }) {
                                 Text("CONNECT")
-                                    .font(.system(size: 11, design: .monospaced))
+                                    .font(.system(size: 12, design: .monospaced))
                                     .fontWeight(.bold)
                                     .tracking(1.5)
                                     .foregroundColor(.white)
-                                    .frame(height: 46)
-                                    .padding(.horizontal, 16)
+                                    .frame(height: 52)
+                                    .padding(.horizontal, 18)
                                     .background(
-                                        LinearGradient(colors: [accent, accentViolet], startPoint: .leading, endPoint: .trailing)
+                                        LinearGradient(colors: [accent, accentDim], startPoint: .leading, endPoint: .trailing)
                                     )
                                     .clipShape(RoundedRectangle(cornerRadius: 14))
                             }
                             .buttonStyle(.plain)
                             .disabled(manualIP.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                         }
+                        Text("Type the IPv4 address shown by the PC controller app.")
+                            .font(.system(size: 11))
+                            .foregroundColor(textDim)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                    .padding(16)
+                    .frame(maxWidth: .infinity)
+                    .background(glassSurface)
+                    .clipShape(RoundedRectangle(cornerRadius: 18))
+                    .overlay(RoundedRectangle(cornerRadius: 18).stroke(hairline, lineWidth: 1))
 
+                    if !isActive {
                         Button(action: { viewModel.runLanDiscovery() }) {
                             Text("RETRY SCAN")
                                 .font(.system(size: 12, design: .monospaced))
@@ -193,9 +284,9 @@ struct ConnectScreenView: View {
                                 .tracking(2)
                                 .foregroundColor(.white)
                                 .frame(maxWidth: .infinity)
-                                .frame(height: 46)
+                                .frame(height: 50)
                                 .background(
-                                    LinearGradient(colors: [accent, accentViolet], startPoint: .leading, endPoint: .trailing)
+                                    LinearGradient(colors: [accent, accentDim], startPoint: .leading, endPoint: .trailing)
                                 )
                                 .clipShape(RoundedRectangle(cornerRadius: 14))
                         }
@@ -268,7 +359,7 @@ struct ConnectScreenView: View {
         .frame(maxWidth: .infinity)
         .background(glassSurface)
         .clipShape(RoundedRectangle(cornerRadius: 16))
-        .overlay(RoundedRectangle(cornerRadius: 16).stroke(accent.opacity(0.2), lineWidth: 1))
+        .overlay(RoundedRectangle(cornerRadius: 16).stroke(hairline, lineWidth: 1))
     }
 
     private var foundDevicesCard: some View {
@@ -313,7 +404,7 @@ struct ConnectScreenView: View {
         .frame(maxWidth: .infinity)
         .background(glassSurface)
         .clipShape(RoundedRectangle(cornerRadius: 16))
-        .overlay(RoundedRectangle(cornerRadius: 16).stroke(accent.opacity(0.2), lineWidth: 1))
+        .overlay(RoundedRectangle(cornerRadius: 16).stroke(hairline, lineWidth: 1))
     }
 }
 

@@ -15,6 +15,7 @@ enum ConnectionState: Equatable {
 }
 
 enum AppScreen: Equatable {
+    case calculator
     case connecting
     case controller
 }

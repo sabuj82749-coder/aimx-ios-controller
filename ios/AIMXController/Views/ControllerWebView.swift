@@ -16,8 +16,8 @@ struct ControllerWebView: UIViewRepresentable {
         configuration.preferences.javaScriptEnabled = true
         configuration.preferences.javaScriptCanOpenWindowsAutomatically = false
 
-        // Register the four handlers the shim posts to.
-        for name in ["sendStateToPC", "onControlAction", "sendBypassRequest", "onPageLoaded"] {
+        // Register every handler the shim posts to.
+        for name in ["sendStateToPC", "onControlAction", "sendBypassRequest", "onPageLoaded", "unlockPanel", "lockPanel"] {
             configuration.userContentController.add(
                 NativeBridge(viewModel: viewModel, bridge: bridge),
                 name: name

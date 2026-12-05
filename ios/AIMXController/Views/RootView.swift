@@ -1,40 +1,31 @@
 import SwiftUI
 
-/// Root container that swaps between the native connect screen and the WebView
-/// controller, mirroring MainActivity's `currentScreen` + `AnimatedVisibility`.
+/// Root container. The WebView is always mounted so the calculator disguise is
+/// the very first thing shown on launch. The native connect screen only covers
+/// the WebView after the calculator secret code has unlocked the panel.
 struct RootView: View {
     @ObservedObject var viewModel: MainViewModel
     @ObservedObject private(set) var bridgeController: WebBridgeController
 
-    @State private var transitionReverse = false
-
     var body: some View {
         ZStack {
-            Color(red: 0.914, green: 0.929, blue: 0.969).ignoresSafeArea()
+            Color(red: 0.953, green: 0.973, blue: 1.0).ignoresSafeArea()
 
-            switch viewModel.currentScreen {
-            case .connecting:
+            // Always alive: calculator (default) or AIM-X panel.
+            ControllerWebView(viewModel: viewModel, bridge: bridgeController)
+                .ignoresSafeArea()
+
+            if viewModel.currentScreen == .connecting {
                 ConnectScreenView(viewModel: viewModel, bridge: bridgeController)
-                    .transition(
-                        transitionReverse
-                            ? .asymmetric(insertion: .move(edge: .trailing), removal: .move(edge: .leading))
-                            : .asymmetric(insertion: .move(edge: .leading), removal: .move(edge: .trailing))
-                    )
-            case .controller:
-                ControllerScreenRoute(viewModel: viewModel, bridge: bridgeController)
-                    .transition(
-                        transitionReverse
-                            ? .asymmetric(insertion: .move(edge: .leading), removal: .move(edge: .trailing))
-                            : .asymmetric(insertion: .move(edge: .trailing), removal: .move(edge: .leading))
-                    )
+                    .transition(.opacity)
+                    .zIndex(1)
             }
         }
-        .animation(.easeInOut(duration: 0.35), value: viewModel.currentScreen)
+        .animation(.easeInOut(duration: 0.30), value: viewModel.currentScreen)
         .onChange(of: viewModel.currentScreen) { screen in
+            bridgeController.setConnectionStatus(viewModel.connectionState, ip: viewModel.pcIP)
             if screen == .controller {
-                transitionReverse = false
                 bridgeController.showController()
-                bridgeController.setConnectionStatus(viewModel.connectionState, ip: viewModel.pcIP)
             }
         }
         .onAppear {
@@ -44,17 +35,5 @@ struct RootView: View {
             )
             bridgeController.setConnectionStatus(viewModel.connectionState, ip: viewModel.pcIP)
         }
-    }
-}
-
-/// Resolves the controller tree so the web view (WKWebView) is created just
-/// once and preserved across screen switches (mirrors `keepWebView` on Android).
-private struct ControllerScreenRoute: View {
-    @ObservedObject var viewModel: MainViewModel
-    @ObservedObject var bridge: WebBridgeController
-
-    var body: some View {
-        ControllerWebView(viewModel: viewModel, bridge: bridge)
-            .animation(nil, value: viewModel.currentScreen)
     }
 }

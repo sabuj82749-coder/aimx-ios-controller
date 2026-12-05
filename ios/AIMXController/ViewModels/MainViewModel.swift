@@ -4,7 +4,8 @@ import SwiftUI
 
 /// Companion controller state, mirroring Android `MainViewModel` in MainActivity.kt.
 final class MainViewModel: ObservableObject {
-    @Published var currentScreen: AppScreen = .connecting
+    @Published var currentScreen: AppScreen = .calculator
+    @Published var panelUnlocked = false
     @Published var connectionState: ConnectionState = .disconnected
     @Published var pcIP = "192.168.1.100"
     @Published var discoveredPCs: [String] = []
@@ -74,14 +75,14 @@ final class MainViewModel: ObservableObject {
         connectionState = state
         switch state {
         case .connected:
-            if currentScreen == .connecting {
+            if panelUnlocked && currentScreen == .connecting {
                 currentScreen = .controller
             }
         case .disconnected:
-            if currentScreen == .controller {
+            if panelUnlocked && currentScreen == .controller {
                 currentScreen = .connecting
                 autoConnect()
-            } else {
+            } else if currentScreen == .connecting {
                 // Already on the connect screen: stop any lingering scan so a
                 // stale timer isn't fighting new connects (reduces WebKit churn).
                 cancelScanning()
@@ -93,6 +94,26 @@ final class MainViewModel: ObservableObject {
 
     func navigateTo(_ screen: AppScreen) {
         currentScreen = screen
+    }
+
+    /// Called from the calculator secret code. Shows the connect screen or the
+    /// controller depending on the current TCP state.
+    func unlockPanel() {
+        panelUnlocked = true
+        if connectionState == .connected {
+            currentScreen = .controller
+        } else {
+            currentScreen = .connecting
+            autoConnect()
+        }
+        addLog("Control panel unlocked.")
+    }
+
+    /// Called from the padlock / Settings "Calculator Disguise".
+    func lockPanel() {
+        panelUnlocked = false
+        currentScreen = .calculator
+        addLog("Panel locked. Calculator mode active.")
     }
 
     func setPcIp(_ ip: String) {
